@@ -1,0 +1,29 @@
+\section{What stationarity adds to static data}
+
+Suppose a source supplies independent preparations. The static record consists of expectation values of Pauli strings of weight at most two. There is no Gibbs promise. In a second experiment we trust a Hamiltonian and compare a mean spin at different times. The distinction is between records, not measurement settings: a detector that saves whole spin configurations may already have the missing triple in its raw data. Conversely, an instrument reporting only ensemble means and pair correlations cannot reconstruct that coincidence by postprocessing.
+
+\subsection{A criterion for any finite system}
+Let $D$ span the measured observables including $I$, and let $\mathcal C$ be a compact convex set of candidate states. Suppose the data have a stationary realization. There is no stationary realization in $\mathcal C$ if and only if there are Hermitian $M\in D$ and $Q$ such that
+\begin{equation}
+ \langle M\rangle_{\rm data}>0,\qquad
+ \sup_{\sigma\in\mathcal C}\langle M-i[H,Q]\rangle_\sigma\le0.
+ \label{dual}
+\end{equation}
+Indeed, map the candidates to their measured means and the means of $i[H,Q_j]$ for a Hermitian operator basis $Q_j$. The target is the measured vector extended by zeros. If it lies outside this compact convex image, strict separation gives Eq.~(\ref{dual}) after absorbing the offset into $I$. Conversely the displayed inequality rules out the target. Restricting $Q_j$ tests just those balance equations. This elementary duality need not produce a local or experimentally useful $Q$. The physical question is whether a single local equation suffices even when the entire static record is compatible.
+
+\subsection{A local torque test without conserved neighbors}
+Consider an ordinary transverse-field Ising model on any graph,
+\begin{equation}
+ H=-\sum_{i<j}J_{ij}Z_iZ_j-\sum_i g_iX_i,\quad B_i=\sum_j J_{ij} Z_j .
+\end{equation}
+The exchange field $B_i$ fluctuates with the neighboring spins. Choose $0<\lambda_i\le\min_{b\ne0}|b|$ over its nonzero eigenvalues at an interacting site. Then
+\begin{align}
+ V_i&=B_i^2(X_i-I)+\lambda_i B_i Z_i,\nonumber\\
+ N_i&=(g_i+\lambda_i) B_iZ_i-B_i^2-\sum_j J_{ij}g_j Y_jY_i,\nonumber\\
+ V_i&=N_i-\ddot X_i/4.\label{star}
+\end{align}
+To prove the free bound, measure all neighbor $Z$'s. In a branch with field $b\ne0$, divide $V_i$ by $b^2$: the test is $X_i+(\lambda_i/b)Z_i-I$, nonpositive in expectation on the single-qubit stabilizer octahedron. Zero-field branches contribute nothing. The identity follows from $\dot X_i=2B_iY_i$, $\dot B_i=-2\sum_jJ_{ij}g_jY_j$ and $\dot Y_i=2g_iZ_i-2B_iX_i$. The $YY$ term is the motion of the exchange field itself. Dropping it would silently assume frozen neighbors.
+
+Thus $N_i$ needs only pair data, including correlations between neighbors of $i$. If its mean is positive, every free explanation of those data has positive initial curvature. This conclusion survives averaging over sites with nonnegative weights. Neither translation invariance nor a sign condition on $J_{ij}$ is needed. The test can be weak when a local field nearly cancels; positivity and the existence of a common free completion are separate questions.
+
+\input{bulk.tex}

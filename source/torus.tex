@@ -1,0 +1,19 @@
+\subsection*{Sharper bounds for even square tori}
+At $T\ge1.90$ one has $x<.2221$. For the deleted bond from $(0,0)$ to $(1,0)$, count edge-simple trails stopping at first arrival. These include all trails compatible with any particular inspection order. For lengths $3,5,7,9,11,13$ and rows $L=4,6,\ldots,16$ the counts are
+\[
+\begin{pmatrix}
+3&24&192&984&5364&19428\\
+2&7&80&604&4790&33578\\
+2&6&41&274&2458&18650\\
+2&6&40&205&1348&10230\\
+2&6&40&204&1241&7486\\
+2&6&40&204&1240&7333\\
+2&6&40&204&1240&7332
+\end{pmatrix}.
+\]
+Start at the origin with the deleted edge marked. For each unmarked incident edge mark it, recurse from the other end, then unmark. On hitting the target count the length and return; prune if the length plus periodic Manhattan distance exceeds 13. All larger even sizes have the last row: a lifted walk of length at most 13 cannot identify distinct lifted vertices by a period, reach a displaced target, or encounter a translated deleted bond. Let $n_k$ denote the column maxima. For longer trails use Lemma~\ref{row}'s count and for the derivative use its expansion, not differentiation of an inequality. With $y=9x^2$,
+\begin{align*}
+ r&\le r_*:=\sum_{k=1}^6 n_k x^{2k+1}+x y^7/(1-y),\\
+ 4\sum_{f\ne e}C_{ef}&\le\sum_{k=1}^6(2k+1)n_k x^{2k}+y^7(15-13y)/(1-y)^2.
+\end{align*}
+At $x=.2221$ the increasing majorants give $p_e\le[1+(x+r_*)/(1+xr_*)]/2<.637$ and $\sum_{f\ne e} C_{ef}<.269$. The script \texttt{check\_v3.py} reproduces the counts and verifies these bounds by rational arithmetic.

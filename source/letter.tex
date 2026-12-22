@@ -1,0 +1,185 @@
+\documentclass[aps,pra,reprint,nofootinbib,floatfix]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,tikz,hyperref}
+\definecolor{sea}{HTML}{00796D}\definecolor{rust}{HTML}{B34522}\definecolor{ink}{HTML}{183859}
+\hypersetup{colorlinks=true,citecolor=sea,urlcolor=sea,linkcolor=ink,pdftitle={Stationarity Reveals Thermal Magic Hidden from Complete Static Pair Data},pdfauthor={Dexin Peng}}
+\newcommand{\E}{\mathbb E}\newcommand{\at}{\operatorname{arctanh}}\newcommand{\Cov}{\operatorname{Cov}}
+\begin{document}
+\title{Stationarity Reveals Thermal Magic Hidden from Complete Static Pair Data}
+\author{Dexin Peng}
+\affiliation{Independent Researcher}
+\email{dexin.peng@tutamail.com}
+\date{December 22, 2026}
+\begin{abstract}
+Can equilibrium certify a quantum resource without assuming that the source prepares a Gibbs state? We show that thermal states of the uniform transverse-field Ising chain are magical even though one global mixture of product stabilizer states reproduces every one- and two-spin density matrix at every separation. We prove this compatibility on an open parameter region in the thermodynamic limit and for sufficiently large rings, while every stabilizer mixture with the same data has positive initial transverse curvature under the known Hamiltonian. At a reference point, a calibrated finite-time magnetization measurement separates these alternatives from equilibrium. The mechanism is a local torque identity: stationarity fixes a three-spin correlation left undetermined by complete static pair data. The identity applies on arbitrary Ising graphs. For a decorated square magnet we also find the exact minimum transient of all free completions and give a bulk-mean readout. The readout is an idealized proof of principle; its validity assumes calibrated evolution and controlled statistical and measurement errors.
+\end{abstract}
+\maketitle
+\section{Introduction}
+The mean spin of a magnet at equilibrium does not precess under its own Hamiltonian. Could this absence of motion certify a quantum resource that even complete static pair tomography misses? For a Hamiltonian with only pair interactions, the pair marginals already determine the energy. With a promise of exact Gibbs equilibrium, maximum entropy then identifies the state. But a source need not satisfy that promise, and many states can share the same energy and even the same pair data.
+
+We ask this question for magic, the resource outside the convex hull of stabilizer states that enables universal computation with Clifford processing \cite{bk,reich,veitch}. We call states in that hull free, including entangled stabilizers. A \emph{free completion} is one global free state reproducing all one- and two-spin density matrices simultaneously in a fixed physical Pauli frame. This is a resource marginal problem \cite{marg}: checking each pair separately misses constraints from overlap. The reduced stabilizer polytope formalism gives a general framework for these questions and includes hardness results for membership testing \cite{varela}. Our result supplies a structured positive example: a single global mixture of product stabilizers matches all separations at once. Such a completion rules out every sound certification based only on these static data, including nonlinear postprocessing.
+
+Many-body magic has been studied through wave-function diagnostics \cite{leone,haug,liu}, reduced states of quantum magnets \cite{sarkar,kitaev,timsina}, and energy exchange \cite{heat}. Separable states can encode magic entirely in correlations \cite{wei}. Recent work also finds that individual two-site marginals of fermionic Gaussian states can lie inside the stabilizer polytope \cite{fang}; this is pairwise compatibility and does not provide a common state reproducing all pairs simultaneously. Lyu, S\o rensen, and Witczak-Krempa \cite{lyu} study thermal loss of magic in the Ising chain and develop a QFI-based experimental hierarchy from local correlations and response. Here we ask a different question: can complete static pair data fail to certify magic even when considered jointly, while a local equation of motion succeeds? We work in a fixed physical Pauli frame and do not seek the temperature at which magic disappears.
+
+We answer yes in a uniform quantum chain, without conserved local spin labels. The certified parameter regions and perturbative extensions are sufficient regions; they do not locate the full compatibility boundary, and the perturbative stability statement is qualitative. A decorated square magnet makes the mechanism explicit: pair data leave open how transverse magnetization is divided between domains and domain walls. A free alternative can redistribute that moment, but the resulting imbalance accelerates the spins. We find the smallest possible transient and construct one free preparation that attains it at every time.
+
+\input{general.tex}
+\section{Domains and walls as distinct spin environments}
+
+Consider a decorated Ising magnet (Fig.~\ref{fig:motion}) \cite{fisher,decor} with one spin on each vertex of an even square torus of side $L\ge4$ and one on each edge $e=ij$. In units $J=k_B=\hbar=1$, with Pauli eigenvalues $\pm1$, take
+\begin{equation}
+ H_h=-\sum_{e=ij}[(Z_i+Z_j)Z_e+gX_e]-h\sum_i X_i.\label{ham}
+\end{equation}
+
+Initially take $h=0$ and $g>0$. The vertex $Z_i$ are conserved. Given their signs $s_i$, the decorating spins are independent. With $R=\sqrt{4+g^2}$, $(a,b)=(g,2)\tanh(R/T)/R$ and $u=\tanh(g/T)$, their Bloch vectors are
+\begin{equation}
+ \begin{cases}(a,0,s_i b),&s_i=s_j,\\(u,0,0),&s_i=-s_j.\end{cases}\label{vectors}
+\end{equation}
+\input{figures.tex}
+The Gibbs state $\rho_0$ is therefore fully separable.
+
+Tracing out the decorations gives the classical vertex law $\mu(s)\propto\exp(K\sum_{ij}s_i s_j)$ with $K=\tfrac12\log[\cosh(R/T)/\cosh(g/T)]$. Write $p$ for the alignment probability on any edge.
+
+A free qubit lies in the octahedron $|x|+|y|+|z|\le1$. Thus only aligned bonds can supply magic. Put $d=a+b-1$. For $d\le0$ the entire state is a mixture of product stabilizers. To see what happens for $d>0$, define
+\begin{align}
+ S_e&=(Z_i+Z_j)/2,\quad A_e=S_e^2,\quad P_e=S_e Z_e,\nonumber\\
+ W_e&=A_e(X_e-I)+P_e.\label{W}
+\end{align}
+Measuring both vertex $Z$'s on a stabilizer mixture leaves a free conditional qubit. Aligned outcomes obey $\langle X_e+s_i Z_e\rangle\le1$; opposite signs contribute zero. Hence $\langle W_e\rangle\le0$ for every free state, whereas $\langle W_e\rangle_{\rho_0}=pd$. This fixes the exact loss of magic in this physical Pauli frame at
+\begin{equation}
+ T_m(g)=R/\at[R/(g+2)].
+\end{equation}
+For numerical bounds we now fix $g=2\tan(\pi/8)=2(\sqrt2-1)$, giving $T_m\simeq2.14538$. The two aligned spin directions, treated as unoriented lines, then differ by $\pi/4$. Neither a common axis nor two orthogonal axes can approximate both to within an angle strictly below $\pi/8$. As a result no change of Pauli axes on the decorating sites can remove the magic for $d>0$ with vertex $Z$ fixed \cite{sm}. The torque test itself needs no such choice.
+
+There is no thermal singularity here. The infinite square lattice orders at $T_c\simeq1.23307$, from $2K_c=\log(1+\sqrt2)$ \cite{onsager}. On these even square tori we prove that for
+\begin{equation}
+ 1.90\le T<T_m\label{window}
+\end{equation}
+a single mixture of product stabilizers reproduces every pair marginal of $\rho_0$. The witness in Eq.~(\ref{W}) contains a three-spin term $Z_iX_eZ_j$, while the common completion proves that no information encoded in the complete one- and two-spin marginals can certify magic in this interval. Thus three is the minimum correlation order for a static certification based on these marginals. This is a statement about marginal information, not the number of measurement settings. With joint outcomes two settings suffice: vertex $Z$ with either $Z$ or $X$ on all decorations.
+
+\section{From torque balance to a bulk signal}
+Here $B_i$ of Eq.~(\ref{star}) at a decorating site is $2S_e$, so $\lambda=2$ and $V=4W_e$. Before constructing the completion, consider what any such state would do. Define $Q_e=S_eY_e$, $U_e=(Y_i+Y_j)Y_e/2$, and the static pair quantity
+\begin{equation}
+ M_e(h)=(1+g/2)P_e-A_e-hU_e/2.
+\end{equation}
+The Heisenberg equations $\dot X_e=4Q_e$ and $\dot Y_e=2gZ_e-4S_eX_e$ give the operator identity
+\begin{equation}
+ W_e=M_e(h)-\tfrac14\dot Q_e=M_e(h)-\tfrac1{16}\ddot X_e.\label{torque}
+\end{equation}
+Here and below, $\dot O=i[H,O]$ denotes Heisenberg evolution. Local stationarity constraints also appear in Hamiltonian learning \cite{bairey}; here the Hamiltonian is known and one such constraint replaces the missing correlation. Even a bound $|\langle\ddot X_e\rangle|\le c$ suffices if $\langle M_e(h)\rangle>c/16$. In particular every free state sharing the $h=0$ thermal pair data has zero initial slope but positive curvature of at least $16pd$. It cannot be stationary.
+
+There is no need to estimate a derivative. At $h=0$, $\ddot Q_e=-4R^2 Q_e$: on a wall the exchange fields cancel, and on aligned bonds the spin precesses at angular frequency $2R$. At $t_\pi=\pi/(2R)=2t_q$ integration gives
+\begin{equation}
+ W_e=M_e(0)-\tfrac{R^2}{8}[X_e(t_\pi)-X_e(0)].\label{half}
+\end{equation}
+The equality holds for arbitrary inputs. Measure $M_e(0)$ initially and compare transverse means on independent copies before and after evolution. The evolution need not preserve stabilizers: Eq.~(\ref{half}) tests the \emph{initial} state. This is an idealized readout and requires calibrated evolution. Additive errors $\epsilon_M,\epsilon_0,\epsilon_\pi$ in the initial $M_e$ and the two $X_e$ means reduce the inferred witness by at most $\epsilon_M+R^2(\epsilon_0+\epsilon_\pi)/8$; this bound does not include Hamiltonian calibration errors. 
+
+Let $\mathcal F_2$ be the free completions of the initial thermal data. Since each has $\langle Q_e\rangle=0$ and $\langle M_e(0)\rangle=pd$, the complete time trace obeys
+\begin{equation}
+ \min_{\sigma\in\mathcal F_2}\langle X_e(t)-X_e(0)\rangle_\sigma
+ =\frac{8pd}{R^2}\sin^2(Rt).\label{min}
+\end{equation}
+Indeed the trace for each completion has $pd-\langle W_e\rangle_\sigma$ in place of $pd$ \cite{sm}. The construction below attains zero witness on every edge, proving equality simultaneously for all edges and times. On the $4\times4$ vertex torus at $T=1.90$, the minimum change is $0.06911$ at $t_\pi\simeq0.72561$, while the thermal change is zero. More strongly, only two initial spatially averaged correlators and two transverse means are needed. Denoting edge averages by bars, every free input obeys
+\begin{equation}
+ \Delta\langle\bar X(t_\pi)\rangle\ge\frac{8}{R^2}
+ \left[(1+g/2)\langle\bar P\rangle-\langle\bar A\rangle\right].
+\end{equation}
+The right side uses endpoint--decoration and endpoint--endpoint $ZZ$ data, not total energy alone. No triple coincidences or spatial resolution of individual transients are required if these averages are available. With full spin snapshots a direct static triple test may be simpler. A null signal excludes free inputs only when the combined statistical, measurement, and evolution uncertainty is smaller than the certified gap \cite{sm}.
+
+\input{regimes.tex}
+
+\section{Why every static pair can agree}
+\subsection{Moving the moment onto walls}
+The pair data fix the longitudinal contribution $\langle P_e\rangle=pb$ and the transverse mean $pa+(1-p)u$, but do not directly fix $\langle A_eX_e\rangle$. Keep the vertex law and every conditional longitudinal component. Reduce the aligned transverse component by $d$ to $1-b$ and raise the wall component to
+\begin{equation}
+ v=u+pd/(1-p).\label{v}
+\end{equation}
+This conserves the mean and puts aligned spins on the free boundary. Global sign inversion preserves the vanishing mixed $XZ$ moments. The wall has enough capacity exactly when $v\le1$. If not, the pair witness $B_e=X_e+P_e-I\le W_e$ has positive thermal mean $pd-(1-p)(1-u)$; even replacing $P_e$ by $Z_iZ_e$ works by conditioning on just $Z_i$.
+
+On a forest bond signs are independent, so this change preserves all interedge $XX$ correlations as well. Consequently $v\le1$ is necessary and sufficient there. The exact forest crossover $T_2\simeq1.34201$ solves $e^{2K}d=1-u$. Ferromagnetic correlations guarantee pair detection below $T_2$ also on the square lattice, but loops complicate the converse (Fig.~\ref{fig:temp}).
+
+\subsection{Repairing every pair on a lattice}
+On the torus write $q=d/(1-p)$ and $C_{ef}=\Cov_\mu(A_e,A_f)$. The replacement changes the contrast between wall and aligned transverse moments from $u-a$ to $u-a+q$. For distinct edges the resulting excess in $XX$ is
+\begin{equation}
+ D_{ef}=q[2(u-a)+q]C_{ef}\ge0.
+\end{equation}
+The sign follows from the second Griffiths inequality \cite{gks} and $u\ge a$. To check completeness, all vertex pairs retain their original law; a transverse vertex operator has zero mean even with a decoration. All longitudinal products are unchanged, every $Y$ component vanishes, and any product of one $X$ with one $Z$ averages to zero by spin inversion. This leaves only $XX$ between decorations. To cancel the excess, choose a random matching of decorating spins, not necessarily neighbors, independently of the vertex signs. Use inclusion probabilities
+\begin{equation}
+ w_{ef}=\frac{D_{ef}}{(1-v)^2\Pr(A_e=A_f=0)}.\label{weights}
+\end{equation}
+For each matched pair draw an independent fair sign. On walls only, add that sign times $1-v$ to one transverse component and subtract it from the other. The new wall values are $1$ and $2v-1$, both allowed. Only matching partners receive correlated increments, lowering their product mean by exactly $D_{ef}$ after averaging. Refining each allowed vector into Pauli eigenstates gives the desired global completion. It saturates every $W_e$ because the changes after Eq.~(\ref{v}) affect only walls. Individual matchings break spatial symmetries, but averaging the completion over lattice translations preserves the target data and simultaneous saturation. Requiring a translation-invariant density matrix does not close the gap.
+
+Delete one edge. Its response to the other couplings is controlled by trails joining its endpoints. The residual weight of each trail in the high-temperature expansion decreases with coupling by Griffiths' inequality. Bounding the derivative thus controls the sum of covariances, not just individual correlations. Counting trails through length 13 and bounding longer ones geometrically gives, uniformly in Eq.~(\ref{window}) \cite{sm},
+\begin{equation}
+ p<.637,\qquad \sum_{f\ne e} C_{ef}<.269.
+\end{equation}
+The wall probability in Eq.~(\ref{weights}) is at least $(1-p)^2$. Even allowing extra room for perturbations, $\sum_{f\ne e}w_{ef}<.621$. A row bound of $2/3$ suffices: every odd set of $k\ge3$ spins has internal weight at most $k/3\le(k-1)/2$. Edmonds' matching theorem \cite{edmonds} then gives the required distribution. The lower endpoint $1.90$ is a sufficient bound, not a transition. The $4\times4$ torus transient quoted above is a separate finite-size illustration; the infinite-chain and ring certificates use different Hamiltonians and parameter regions. For inequivalent edges the factors $(1-v)^2$ become $(1-v_e)(1-v_f)$, with the increment on each wall set by its own capacity. The proof extends to bipartite graphs of maximum degree four for $2.05\le T<T_m$ and, near $T_m$, to triangular lattices \cite{sm}.
+
+\subsection{How much of the model is essential?}
+The field need not be tuned. For any fixed $g>0$, forests have a nonempty window since $d$ vanishes continuously at $T_m$ while $u<1$. On arbitrary simple graphs of maximum degree $\Delta\ge2$, a sufficient condition for a size-independent interval immediately below $T_m$ is
+\begin{equation}
+ (\Delta-1)\tanh K(T_m)<1.
+\end{equation}
+This strict condition includes triangular lattices at our reference field and persists over an open range of fields. The proof bounds trails of both parities and uses edge-dependent $p_e,v_e$ \cite{sm}. No uniform width as $g\to0$ or $g\to\infty$ is implied.
+
+Even ferromagnetic correlations are dispensable. Add arbitrary pairwise $ZZ$ interactions between vertices at $h=0$. They change wall statistics but not conditional spins or their precession. A sufficient condition near $T_m$ is that alignment, wall and joint two-wall probabilities stay bounded away from zero and that
+\begin{equation}
+ \sup_e\sum_{f\ne e}|\operatorname{Cov}(A_e,A_f)|<\infty
+\end{equation}
+uniformly in size and temperature there. Indeed, the contrast correction is $O(d)$, while the wall capacity stays finite. For negatively correlated bonds the two random increments must have the same rather than opposite signs. The total matching probability per edge is then $O(d)$. This covers competing interactions in a high-temperature uniqueness regime \cite{sm}. The covariance condition is a property of the model used to prove compatibility, not an extra input to the experimental test.
+
+\section{Thermodynamic and operational consequences}
+\subsection{Equal energy, unequal entropy}
+For $m$ edges, the entropy cost in nats of imposing freeness in Eq.~(\ref{window}) satisfies
+\begin{align}
+ \Delta_2&=S(\rho_0)-\max_{\sigma\in\mathcal F_2}S(\sigma)
+ =\min_{\sigma\in\mathcal F_2}D(\sigma\Vert\rho_0),\nonumber\\
+ \tfrac12 d^2&\le\Delta_2/m\le C d^2.\label{gap}
+\end{align}
+Equal energies give the reverse divergence, not the usual relative entropy of magic. At fixed $T$, the best free completion therefore has an excess free energy $T\Delta_2$ despite matching every local energy term. The constraints fix all pairs, rather than only the total energy as in an energy slice \cite{heat}. Before the matching correction, the independent conditional replacement maximizes entropy subject to the relevant local constraints. Its cost is at least $pd^2/[2(1-p)]$ per edge, since both types of bond must change. This local optimum is attained on forests. On the square torus adjacent bonds force an additional, strictly positive cost per edge: their joint alignment probability is itself fixed by vertex pairs. To bound the cost above, increase matching frequencies in proportion to $1/d$ and reduce the sign amplitudes in proportion to $\sqrt d$. After averaging signs, the resulting blocks differ from full-rank thermal blocks by $O(d)$, hence cost $O(d^2)$ \cite{sm}. The constant $C$ is independent of size and temperature in the window.
+
+\subsection{Recoverable magic at zero vertex field}
+Reading the vertex signs, retaining aligned edges and applying $X$ for negative signs gives identical independent qubits $(a,0,b)$, even on incident bonds. With $N=L^2$ the probability of obtaining fewer than $N$ inputs is at most $(\cosh K)^{-2N}$ by the positive Ising expansion. This is an asymptotic supply bound and is loose on small lattices: at $L=4$, $T=1.90$ it gives $.44545$ versus $.04233$ by enumeration. Random Hadamards symmetrize the two components to $(1+d)/2>1/2$, allowing Steane distillation \cite{reich,steane}. At fixed temperature and fixed target qubit error this leaves positive density, not a constant-yield guarantee for vanishing error. Certification can still be demanding: a conservative randomized Pauli test at $1.90$ uses $36\,202$ aligned outcomes for a one-percent false-acceptance bound \cite{sm}.
+
+\section{Breaking the conservation laws}
+On every compact subinterval of Eq.~(\ref{window}) the common completion, positive triple witness and extensive entropy deficit persist for $|h|<h_*$ independent of volume. The proof moves the latent product vectors strictly inside the free octahedra, then corrects small changes in connected correlations by a second matching. Integrating out decorating paths in imaginary time bounds the total neighbor influence by $4\tanh K<.889$, controlling the sum of distant corrections uniformly \cite{sm}. This is an existence result, not a practical estimate of $h_*$ or a shifted threshold. We do not assume independent outputs at nonzero field. Equation~(\ref{torque}) remains exact, and the finite-time signal changes by at most $4|h|t$ for a fixed input, since only the two endpoint fields overlap the unperturbed evolving operator.
+
+A separate finite-system certificate gives a scale for comparison. On a four-vertex cycle with four decorating spins at $T=2.05$, all pairs admit a common free completion and $\langle W_e\rangle>.0032$ throughout $|h|\le.75$ \cite{sm}. This interval is not a bound for the square lattice.
+
+The distinction between local continuity and simultaneous compatibility matters here. A small error in each pair separately could add up over a macroscopic number of partners. The proof first makes room at every spin by replacing exact vertex labels in the construction by noisy classical records. In the imaginary-time description, the probability of a vertex path with flips vanishes locally as $h\to0$. For nearby observables this gives continuity; for distant ones the contraction bounds the entire tail of connected correlations, including off-diagonal insertions. Only their sum needs to fit into the remaining matching probabilities. The uniform chain result instead follows from a separate construction with no frozen sublattice.
+
+\section{Discussion}
+A stationary magnet can reveal how its transverse moment is distributed among local exchange fields without a direct measurement of that distribution. This is a distinction between information records, not a universal advantage for dynamical readout. With full spin snapshots a static triple may be easier. With only bulk means and pair correlations, a calibrated time trace supplies independent information. The chain requires the motion of the exchange field itself; treating the neighbors as frozen would miss the $YY$ term. Conversely the decorated magnet shows that neither entanglement nor a nearby ordering transition is required.
+
+The torque identity is general; the existence of a common completion is not automatic. The certified regions leave open the boundary of compatibility even for the uniform chain. An important next question is whether the same separation occurs in a uniform two-dimensional quantum magnet without a conserved sublattice. More broadly, Eq.~(\ref{dual}) suggests looking for local balance equations whose unmeasured terms are precisely the correlations needed for a resource test.
+
+\section*{Data availability}
+The accompanying package contains the rational certificates, parameter cells, figure data, independent checks, and reproduction scripts.
+
+\begin{thebibliography}{99}
+\bibitem{bk} S. Bravyi and A. Kitaev, Phys. Rev. A \textbf{71}, 022316 (2005).
+\bibitem{reich} B. W. Reichardt, \href{https://doi.org/10.1007/s11128-005-7654-8}{Quantum Inf. Process. \textbf{4}, 251 (2005)}.
+\bibitem{veitch} V. Veitch, S. A. Hamed Mousavian, D. Gottesman, and J. Emerson, New J. Phys. \textbf{16}, 013009 (2014).
+\bibitem{marg} C.-Y. Hsieh, G. N. M. Tabia, Y.-C. Yin, and Y.-C. Liang, Quantum \textbf{8}, 1353 (2024).
+\bibitem{leone} L. Leone, S. F. E. Oliviero, and A. Hamma, Phys. Rev. Lett. \textbf{128}, 050402 (2022).
+\bibitem{haug} T. Haug and L. Piroli, Phys. Rev. B \textbf{107}, 035148 (2023).
+\bibitem{liu} Z.-W. Liu and A. Winter, PRX Quantum \textbf{3}, 020333 (2022).
+\bibitem{sarkar} S. Sarkar, C. Mukhopadhyay, and A. Bayat, New J. Phys. \textbf{22}, 083077 (2020).
+\bibitem{kitaev} S. Sabharwal, N. Shannon, and P. Skrzypczyk, \href{https://arxiv.org/abs/2609.03485}{arXiv:2609.03485} (2026).
+\bibitem{varela} J. M. Varela, L. L. Keller, A. de Oliveira Junior, D. A. Moreira, R. Chaves, and R. A. Mac\^edo, \href{https://doi.org/10.1103/2xnf-jcyn}{PRX Quantum \textbf{7}, 043009 (2026)}.
+\bibitem{heat} R. A. Mac\^edo, A. de Oliveira Junior, N. E. Comar, L. L. Keller, J. B. Brask, L. C. C\'eleri, and R. Chaves, \href{https://arxiv.org/abs/2604.08663}{arXiv:2604.08663} (2026).
+\bibitem{wei} F. Wei, R. Wang, Y. Zhang, H. Li, J. Li, F. Yan, and Z.-W. Liu, \href{https://arxiv.org/abs/2608.25950}{arXiv:2608.25950} (2026).
+\bibitem{lyu} L. Lyu, E. S. S\o rensen, and W. Witczak-Krempa, \href{https://arxiv.org/abs/2610.39059}{arXiv:2610.39059} (2026).
+\bibitem{fang} J. Q. Fang, F.-H. Wang, and X. Y. Xu, \href{https://arxiv.org/abs/2601.13314}{arXiv:2601.13314} (2026).
+\bibitem{timsina} H. Timsina, Y.-M. Ding, E. Tirrito, P. S. Tarabunga, B.-B. Mao, M. Collura, Z. Yan, and M. Dalmonte, Phys. Rev. B \textbf{112}, 165135 (2025).
+\bibitem{sm} See Supplemental Material for proofs, error bounds and statistical tests.
+\bibitem{barouch} E. Barouch and B. M. McCoy, Phys. Rev. A \textbf{3}, 786 (1971).
+\bibitem{kimura} Y. Kimura and T. Kuwahara, Commun. Math. Phys. \textbf{406}, 65 (2025).
+\bibitem{fisher} M. E. Fisher, Phys. Rev. \textbf{113}, 969 (1959).
+\bibitem{decor} M. Ja\v{s}\v{c}ur and J. Stre\v{c}ka, Phys. Lett. A \textbf{258}, 47 (1999).
+\bibitem{onsager} L. Onsager, Phys. Rev. \textbf{65}, 117 (1944).
+\bibitem{bairey} E. Bairey, I. Arad, and N. H. Lindner, Phys. Rev. Lett. \textbf{122}, 020504 (2019).
+\bibitem{gks} D. G. Kelly and S. Sherman, J. Math. Phys. \textbf{9}, 466 (1968).
+\bibitem{edmonds} J. Edmonds, J. Res. Natl. Bur. Stand. B \textbf{69}, 125 (1965).
+\bibitem{steane} A. M. Steane, Phys. Rev. Lett. \textbf{77}, 793 (1996).
+\end{thebibliography}
+\end{document}

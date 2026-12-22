@@ -1,0 +1,108 @@
+\section{A common completion on the infinite quantum Ising chain}\label{bulkproof}
+We treat the uniform chain separately from the decorated graph. Set $S_i=(Z_{i-1}+Z_{i+1})/2$, $W_i=S_i^2(X_i-I)+S_iZ_i$ and $M_i=(1+g/2)S_iZ_i-S_i^2-g(Y_{i-1}+Y_{i+1})Y_i/4$. Thus $V_i=4W_i$, $N_i=4M_i$ in the notation of the main text. Write $H_*=-\sum_i(Z_iZ_{i+1}+gX_i)$, with $g_*=1/2$, $T_*=42/25$ at the reference point. On the line, states are consistent families of finite-region density matrices. A probability measure on infinite Pauli words defines such a state by restriction; its finite reductions are free. A positive local witness excludes even states all of whose finite reductions are stabilizer mixtures. The construction is a probability measure on Pauli eigenstate words; convexity then turns it into the required mixture of product stabilizer states.
+
+\begin{theorem}\label{infinite}
+For $|g-g_*|,|T-T_*|\le10^{-4}$ the infinite Gibbs state has a translation-invariant common product-stabilizer mixture for every one- and two-site marginal. At every site $w=\langle V_i\rangle/4=\langle N_i\rangle/4>.0075$ with $\lambda_i=2$. The conclusions hold on all sufficiently large rings, with the actual finite-volume moments. The same conclusions with $w>.001$ hold on the 513 cells of Sec.~\ref{meshproof}, including the band in (\ref{bandproof}). In both regions the separation also survives sufficiently small, possibly nonuniform, finite-range interactions in the qualitative sense specified below; no explicit universal values of the ring size or perturbation radius are claimed.
+\end{theorem}
+
+\subsection{A sufficient condition in terms of a residual correlation matrix}
+Let $m_i$ be the target one-site vectors and $C_{ij}$ the $3\times3$ connected correlation matrices, $i\ne j$. Use the entrywise absolute sum $|\cdot|_1$. Suppose a mixture of product stabilizers already gives $m_i$ and connected matrices $D_{ij}$. For $0<\alpha<1$, $a_0>0$ with $|m_i|_1+a_0\le1$, it suffices that
+\begin{equation}\label{residual}
+ \sup_i\sum_{j\ne i}|C_{ij}-\alpha D_{ij}|_1\le (1-\alpha)a_0^2/2 .
+\end{equation}
+Use the proposed mixture with probability $\alpha$. Otherwise start from $m_i$ and draw a matching with pair probabilities $|C_{ij}-\alpha D_{ij}|_1/[(1-\alpha)a_0^2]$. Choose components in proportion to the absolute residuals on that pair and add fair increments $\pm a_0$ with the required relative sign, independently between pairs. As the means agree in both parts, connected moments mix linearly. All vectors remain in the octahedron. For countably many sites, enumerate pairs and assign each a measurable subset of $[0,1]$ of its required length while avoiding earlier sets at both endpoints. The row-sum bound makes the total length already used at either endpoint at most $1/2$; hence the union of the two forbidden endpoint sets has measure at most $1-2p$, leaving a set of measure at least $p$ for a pair of length $p$. One uniform variable selects the matching. This constructs a measurable random matching with the stated inclusion probabilities. On the line one may average the resulting word law over longer and longer translates and take a subsequential limit on cylinder probabilities; compactness of the finite-alphabet product space gives the limit, and the prescribed one- and two-site marginals are cylinder events so they are preserved. The random choice between the two parts is global. No clustering of the completion beyond order two is required.
+
+\subsection{Gibbs input and signs}
+Use the Laurent coefficients $F_j$ of
+\[
+ F(z)=(g-z)\frac{\tanh(\sqrt{q}/T)}{\sqrt{q}},\qquad q=(g-z)(g-z^{-1}),\quad |z|=1 .
+\]
+With $m=\langle X\rangle=F_0$ and $r>0$ the only nonzero connected entries are
+\begin{equation}\label{wick}
+ C_X(r)=-F_rF_{-r},\quad C_Y(r)=\det[-F_{i-j-1}]_{i,j=1}^r,\quad C_Z(r)=\det[-F_{i-j+1}]_{i,j=1}^r .
+\end{equation}
+These are the thermal Ising contractions [E. Barouch and B. M. McCoy, Phys. Rev. A \textbf{3}, 786 (1971)]. For clarity take open chains and Majoranas $a_j=(\prod_{k<j}X_k)Z_j$, $b_j=(\prod_{k<j}X_k)Y_j$. Then $X_j=i a_j b_j$, $Z_jZ_{j+1}=i b_j a_{j+1}$ and $H_*=-i a^t L b$ with $L_{ij}=g\delta_{ij}-\delta_{i,j+1}$. Singular-value decomposition $L=U d V^t$ decouples the modes, giving $\langle i a_i b_j\rangle=[U\tanh(d/T)V^t]_{ij}$. Its bulk limit is $F_{i-j}$: approximate $\tanh(\sqrt q/T)/\sqrt q$ uniformly by polynomials on $[0,(1+g)^2]$ and apply them to $L^t L$ before multiplying by $L$. Wick contraction of the strings yields (\ref{wick}); in particular $\langle Z_0Z_1\rangle=-F_1$ and $\langle Y_0Y_1\rangle=-F_{-1}$. Spin inversion and reality remove the other entries. The stationary score is
+\[
+ w=(1+g/2)C_Z(1)-[1+C_Z(2)+g C_Y(1)]/2 .
+\]
+
+\subsection{Finite certificate and infinite remainder}\label{certmap}
+Partition the line into independent blocks of length $l=12$ with a uniformly random common offset. Each block uses an independent word from Table~\ref{words}; flip the signs of all $Y$ entries and all $Z$ entries with two independent fair coins per block. Let $v_k$ be the signed unit vector at position $k$ and $b_k=\E v_k$. Replace it by
+\[
+ s v_k+m\hat x-s b_k,\qquad s=.998 .
+\]
+This centers every position at precisely the same mean, not merely the mean after averaging offsets. Without this step a periodic covariance could survive at arbitrarily large distances. At the reference point $|m\hat x-s b_k|_1<.001$. Consequently there is uniform local slack. Mixed-axis moments vanish and for $1\le r<l$ the diagonal connected entries are
+\[
+ D_P(r)=\frac{s^2}{l}\sum_{k=1}^{l-r}\big[\E v_k^P v_{k+r}^P-b_k^P b_{k+r}^P\big],\qquad D_P(r)=0\quad (r\ge l).
+\]
+A linear program suggested the words by maximizing a common amplification of the connected data at $r<l$, accounting for the probability $(l-r)/l$ of avoiding a cut. Neither feasibility nor optimality of a numerical solver is used in the proof: the integer masses in Table~\ref{words}, the residual inequalities below, and the mesh inequalities are checked directly by exact rational arithmetic.
+
+\begin{table}[htbp]\centering\small
+\caption{Integer masses in units of $10^{-12}$, read down each column pair. Digits $0,1,2,3,4,5$ denote $+X,-X,+Y,-Y,+Z,-Z$.}\label{words}
+\begin{tabular}{lr@{\qquad}lr}\toprule Word&Mass&Word&Mass\\\midrule
+\input{wordtable.tex}
+\end{tabular}\end{table}
+
+Set $\alpha=.96924$, $a_0=.75$. With $E(r)=\sum_P|C_P(r)-\alpha D_P(r)|$, rational bounds at the reference point are
+\begin{align*}
+ .23614740<m<.23614742,\quad &.00792643<w<.00792645,\\
+ \sum_{r=1}^{11} E(r)<.00001,\qquad \sum_{r=12}^{29} E(r)&<.00085,\qquad \sum_{r\ge30}E(r)<.00038.
+\end{align*}
+Thus $\sum_{r>0}E(r)<.00125$ and even counting both directions the matching row is below $.15$. The following steps specify the error analysis of \texttt{chain\_certificate.py}, which uses integer and rational arithmetic only.
+
+\textbf{Short and intermediate distances.} Expand $\tanh t=\sum a_k t^{2k+1}$ through degree 89 by $a_0^{\rm series}=1$, $(2k+1)a_k=-\sum_{j=0}^{k-1}a_j a_{k-1-j}$ for $k\ge1$. On $|t|=1.3$, $|\tanh t|\le\sinh(1.3)/\cos(1.3)<10$. On the unit circle $\sqrt q/T<.9$ and $|(g-z)/\sqrt q|=1$. Thus the omitted part is bounded by $10(9/13)^{91}/(1-9/13)<10^{-12}$. Form the Laurent polynomial $(g-z)\sum_{k=0}^{44}a_k q^k/T^{2k+1}$ and round coefficients to the nearest $10^{-12}$. With $\epsilon=2\times10^{-12}$ each error is below $\epsilon$. The exact matrices in (\ref{wick}) are compressions of shifted Laurent operators, hence have norm at most $\rho= .72>\tanh[(1+g)/T]$. A rounded matrix has norm at most $\rho+r\epsilon<1$ for $r\le29$. Replacing columns one at a time and applying Hadamard's bound costs at most $r^2\epsilon$ per determinant; use $3\epsilon$ for the product and $5\epsilon$ for $w$. The script computes the rounded determinants by exact fraction-free elimination.
+
+\textbf{Tail.} Each determinant is at most $\rho^r$ in modulus. For $1/2\le |z|\le2$, $|q|\le1+g^2+5g/2<T^2$. The even function $\tanh t/t$ is analytic for $|t|\le1$ and bounded by $\sinh(1)/\cos(1)<3$ there. Thus $|F|<5$ on the annulus and $|F_{\pm r}|\le5\,2^{-r}$ by Laurent's formula. The total tail starting at 30 is at most $2\rho^{30}/(1-\rho)+25\,4^{-30}/(1-1/4)$.
+
+\textbf{Explicit parameter box.} Recenter each position using the new $m$; $D$ is unchanged. For $h_0=10^{-4}$ the symbol changes in sup norm by at most
+\[
+ \delta=\frac{h_0}{T_*-h_0}\left(1+\frac{1+g_*}{T_*}\right)<.000114,
+\]
+since the radial map $u\mapsto u\tanh|u|/|u|$ is 1-Lipschitz. Both symbol norms stay below $\rho$. This bounds the mean change by $\delta$ and each determinant change by $r\delta\rho^{r-1}$. For $C_X$, expand the product difference as differences times midpoint coefficients. Summing over positive $r$ costs at most $\delta\rho$ by Cauchy--Schwarz on the two-sided sequence and Parseval. Thus the positive-distance error increases by at most $\delta[\rho+2/(1-\rho)^2]$. The matching row remains below $.49$, the local shifts fit, and the score changes by at most $(1+g_*+h_0+\rho)\delta+h_0$. This proves the line assertion with strict room, not an optimal interval.
+
+\input{meshproof.tex}
+\subsection{Rings, nonuniform perturbations and stationarity}\label{ringsproof}
+Here and below the interaction range $R_0$ is fixed. For $H'=H_*+\sum_A U_A$ let $u=\sup_j\sum_{A\ni j}\|U_A\|$, with each $A$ contained in an arc of length at most $R_0$. The terms may break translation, reality and spin inversion. There exist $u_0>0$ and $n_0$ such that throughout the box and the mesh of Sec.~\ref{meshproof}, for $u<u_0$ and $n\ge n_0$, every ring has a common free completion and no stationary free completion. The same holds for the line obtained by local Gibbs limits with these bounds. The free completion can be made invariant under lattice translations when the data are. We give no numerical value of $n_0$ or $u_0$.
+
+\textbf{Two thermal inputs.} (i) We use the finite-chain clustering theorem of Y. Kimura and T. Kuwahara [Commun. Math. Phys. \textbf{406}, 65 (2025), Theorem 1, arXiv:2403.11431]. Its finite-range specialization bounds connected correlations of unit-norm observables on bounded intervals at separation $r$ by a summable function, for example $C\exp(-c\sqrt r)$, uniformly at bounded interaction strengths and bounded inverse temperatures. No translation invariance is required. In the positive-exponent convention of that theorem, replace each local term $h$ by $\|h\| I-h$; this makes it positive without changing the state and at most doubles the strength. The cardinality bound is fixed. For range $R$ a uniform site strength $J$ gives the interaction bound $Je^R e^{-r}$ at pair distance $r$, with fixed exponential envelope and geometric tail constants. Thus the parameters of their Eqs.~(5), (8) and (18) are uniform. Apply the correlation bound to both signs of a Hermitian observable. To use an interval theorem on a ring, group spins by their graph distance from the center of the first observable, pairing the clockwise and counterclockwise sites at each distance. The resulting line has dimension at most four per site (pad endpoints by inert spins), range at most $R_0$ or the original nearest-neighbor range, and at most twice the local strength. An observable at ring distance $r$ lies at folded distance $r$ up to its fixed radius. Thus the same summable bound holds on rings, with no periodic-boundary assumption on the theorem.
+
+(ii) For local convergence only uniqueness at the limiting uniform interaction is needed [H. Araki, Commun. Math. Phys. \textbf{44}, 1 (1975)]. To see the needed uniformity, take any sequence $n\to\infty$, $u\to0$, center at any sites, and pass to a subsequence on which $(g,T)$ and all local density matrices converge. The limit is a KMS state for the limiting interaction. In detail, absorb inverse temperature into the generator. Real-time evolutions of each local operator converge in norm locally uniformly in time, by the finite-range Lieb--Robinson bound (truncate at a fixed large radius first, then compare the finite generators). For a local $B$, smear $B_f=\int f(t)B(t)\,dt$ with a Gaussian. The analytic continuation $B_f(i)$ uses the integrable kernel $f(t-i)$ instead. Both pass to the limit by dominated convergence, so the finite Gibbs relation $\langle A B_f(i)\rangle=\langle B_f A\rangle$ passes to the limit. Such analytic smearings form a core for the KMS test (Gaussian approximate identities also approximate entire observables on the shifted line). Uniqueness identifies the limit with the state used in (\ref{wick}). This argument applies equally to open chains centered far from both ends, or local limits with vanishing perturbation. In particular local convergence holds uniformly in the choice of center and parameters, by compactness and continuity of (\ref{wick}).
+
+For the ring comparison use the line covariance at the shorter distance. At each fixed distance all nine entries converge uniformly as above. At larger distances the two tails have a summable common majorant by (i), with at most two sites at each distance. Consequently the maximum over sites of the full row error tends to zero. This is stronger than convergence of any fixed set of marginals.
+
+\textbf{Closing the block construction.} On an $n>24$ ring use $\lfloor n/l\rfloor$ full blocks and fewer than $l$ singleton sites, then uniformly translate the cuts. At physical site $i$ in block position $k$ use $s(v_k-b_k)+m_i$, and at singletons use $m_i$, now with the actual vector means. The shift lies inside the remaining slack by (ii). Conditional means no longer depend on the cuts. For a pair at shorter distance $r<l$ each block position pair occurs with probability $\lfloor n/l\rfloor/n$; thus the connected matrix is exactly $l\lfloor n/l\rfloor D(r)/n$, and zero for $r\ge l$. The row error due to the seam is $O(1/n)$, not a constant error on each of $n$ pairs. Strict slack in (\ref{residual}) proves the claim, including odd $n$. Local limits can alternatively be taken directly in the probability laws on Pauli words.
+
+\textbf{A fixed witness under changes of Hamiltonian.} Let $W_i=V_i/4$, $M_i=N_i/4$ for the unperturbed uniform interaction and $D_H O=i[H,O]$. Keep these operators fixed. In particular do not choose $\lambda_i$ from nearly cancelling perturbed fields. Then
+\[
+ W_i=M_i-D_{H'}^2 X_i/16+E_i,\qquad E_i=(D_{H'}^2-D_{H_*}^2)X_i/16 .
+\]
+For $b=2+|g|$, $16\|E_i\|\le4u[3b+(R_0+1)(b+u)]$: apply $\|D_U O\|\le2u|\operatorname{supp} O|\|O\|$ to $D_{H_*}X_i$ and expand $D_U X_i$ termwise before applying $D_{H'}$. Since $\langle M_i\rangle$ converges uniformly to $w$, we may require $\langle M_i\rangle-\|E_i\|>w_0$ for every site, with $w_0=.007$ in the box and $.001$ on the mesh. Every free explanation then has $\langle D_{H'}^2 X_i\rangle>16w_0$, whereas the thermal value vanishes. This includes, for example, weak longitudinal fields. Conversely the actual stationary state has $\langle W_i\rangle>w_0$. The same estimate with $\|E_i\|$ retained applies to approximate calibration.
+
+\subsection{From curvature to finitely many readings}
+At the unperturbed reference point define $f(t)=\langle X_i(t)\rangle$, or its spatial average. Full static pair matching fixes $f'(0)=0$ by reality of the target and $f''(0)\ge16w$ for any free input. More useful for a finite test, put $k=6$, $a=.22$ and
+\[
+ c_j=\frac{4(-1)^{j+1}(k!)^2}{j^2(k-j)!(k+j)!},\qquad
+ L(f)=\sum_{j=1}^k c_j\left[\frac{f(ja)+f(-ja)}2-f(0)\right].
+\]
+For the line $\|D_{H_*}^p X_i\|\le6^p$: in the open-chain Majorana representation, a commutator acts on either member of a bilinear, each with absolute coefficient sum at most $2(1+g_*)$. The bound holds also on rings with $n>30$ through order 14 by locality. Unitary evolution gives the same derivative bounds at all real times. Interpolating the even part of $f$ at $0,\pm a,\ldots,\pm ka$ gives
+\[
+ |L(f)/a^2-f''(0)|\le\frac{2(k!)^2 a^{2k}6^{2k+2}}{(2k+2)!}<.012 .
+\]
+Indeed interpolate also the zero first derivative at the origin; symmetry makes the interpolant even, and the second derivative of the Lagrange basis gives the displayed weights. The Hermite remainder contains $t^2\prod_j(t^2-j^2a^2)$; divide by $t^2$ and take $t\to0$. Since $\sum |c_j|<4.1$, every free input satisfies $L(f)\ge a^2(16\langle M_i\rangle-.012)$, with the corresponding average for a bulk readout. For the reference data $L(f)/\sum |c_j|>.00135$ on the line and all sufficiently large rings, compared with zero for equilibrium. This uses both signs of time, obtainable by reversing $H_*$ or by a sign-reversing Pauli conjugation on a bipartite chain (flip $Z$ on alternate sites and $X$ on all sites). It is not a one-time protocol. With only forward evolution and exact pair matching, $f(t)-f(0)\ge8w t^2-36t^3$ for $t>0$ at the reference point on the line. This crude bound can be sharpened substantially.
+
+\input{readout.tex}
+
+\subsection{Two orientations of relative entropy}\label{bothent}
+For a disjoint collection of triples use the following stabilizer measurement on each. Read the two outer $Z$'s. On disagreement return 0. On agreement correct the central qubit by $X$ for two minus signs, measure a uniformly chosen $X$ or $Z$ and return twice its outcome minus one. The score lies in $[-3,1]$ and has mean $w_i=\langle W_i\rangle_\rho$. Under any free input its conditional mean given previous outcomes is nonpositive: previous local stabilizer measurements leave a stabilizer mixture. In the classical relative entropy chain rule for the measurement records, apply Pinsker at each history (score range four), average under $\rho$, and use convexity of $[x]_+^2$. Data processing yields
+\[
+ \inf_{\sigma\in\ST}D(\rho\Vert\sigma)\ \ge\ \tfrac18\sum_{i\text{ selected}} [w_i]_+^2 .
+\]
+The argument does not assume independent outcomes or a Gibbs input. It applies to the decorated examples too, by choosing vertex-disjoint bonds.
+
+For the reverse direction on a large ring put $A=\sum_i W_i$, $K=-H'/T$, $p(t)=\log\Tr e^{K-tA}$. Uniform clustering from (i), also for the perturbed finite-range interaction $K-tA$ with $0\le t\le1$, implies $p''(t)\le\operatorname{Var}_t(A)\le Cn$ with a size-independent $C>0$. Indeed the Duhamel covariance of the centered $A$ is bounded by its ordinary second moment, since the logarithmic mean of two eigenvalues of the normalized Gibbs state is at most their arithmetic mean. Overlapping triples cost only $O(n)$, and the rest sum by the folded bound. As $p'(0)\le-w_0 n$, the Gibbs variational principle for any free $\sigma$ gives
+\[
+ D(\sigma\Vert\rho)\ge -t\langle A\rangle_\sigma+p(0)-p(t)\ge n(w_0 t-Ct^2/2).
+\]
+A fixed sufficiently small $t>0$ gives an extensive lower bound. Both orientations have linear upper bounds for bounded-strength Gibbs systems by using the maximally mixed state. For a pair-matched completion the reverse divergence equals the entropy difference when the Hamiltonian has only one- and two-body terms; the equality is not asserted for arbitrary many-body perturbations.
+
+\input{extraction.tex}

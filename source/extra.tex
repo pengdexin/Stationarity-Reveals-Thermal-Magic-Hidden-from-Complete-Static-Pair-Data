@@ -1,0 +1,27 @@
+\section{Exact certificate for the homogeneous quantum ring}
+Take $g=.8$, $T=2$ and eight sites. Number sites cyclically from 0. The moment vector $b$ starts with 1 and $\langle X_0\rangle$, followed by $\langle P_0P_r\rangle$ with $P=X,Y,Z$ in that order and $r=1,\ldots,4$ within each group. All omitted one- and two-site moments vanish by conjugation with $\prod X_i$ or complex conjugation in the computational basis. Average each product below over those operations and translations. Complex conjugation simply permutes the product states; no physical antiunitary operation is required. Encode $+X,-X,+Y,-Y,+Z,-Z$ by $0,1,2,3,4,5$:
+\begin{center}\ttfamily
+44444444 00000111 00100101 04405555 04050405 00232323 00230232\\
+00440044 02030203 04040505 00004444 45454545 22223333 01010101
+\end{center}
+The resulting columns form a rational matrix $F$: each correlation is the average of eight products of signed components. Gaussian elimination gives $\|F^{-1}\|_\infty=21682/675$ (maximum absolute row sum). For $A=-H/2$, $\|A\|\le7.2$. Replace $e^A$ by its degree-64 Taylor polynomial. Its operator error is at most
+\[
+ \epsilon=\frac{7.2^{65}}{65!\,(1-7.2/66)}<10^{-30}.
+\]
+The polynomial trace is at least 256 by direct evaluation. Each unnormalized trace error is at most $256\epsilon$; since the exact normalized means have modulus at most one, each normalized error is at most $2\epsilon$. With the polynomial vector $\tilde b$, direct rational evaluation gives $\min F^{-1}\tilde b>0.00133611$ and $0.00792841<\tilde w<0.00792842$. Thus the exact weights are positive, sum to one, and reproduce the exact Gibbs moments; the error in $w$ is below $5\epsilon$. The script \texttt{certify.py} uses integer powers of $10A$ and rational elimination. It also follows that any symmetry-preserving moment perturbation below $4\times10^{-5}$ in maximum norm (normalization fixed) stays inside the simplex and keeps the pair score positive. Stationarity must still be checked separately.
+
+\section{Signed correlations and competing vertex interactions}
+Keep $h=0$ but add $-\sum_{i<j}J'_{ij}Z_iZ_j$ on the vertices, allowing either sign. The vertex measure now has effective dimensionless interactions $K_{ij}=K\mathbf1_{ij\in E}+J'_{ij}/T$. The conditional decorating spins, the witness, and the zero-field evolution of each decorating $X_e$ are unchanged, since the added Hamiltonian commutes with the original one and the readout. The following sufficient criterion needs only a spin-inversion symmetric vertex law, not an Ising representation. In a fixed interval immediately below $T_m(g)$ assume uniformly in size that
+\[
+ \inf_e\min(p_e,1-p_e)\ge c>0,\qquad
+ \inf_{e\ne f}\Pr(A_e=A_f=0)\ge c'>0,\qquad
+ \sup_e\sum_{f\ne e}|C_{ef}|\le S<\infty.
+\]
+Use the elementary construction of Sec.~\ref{deccomp} with zero slack, replacing $C_{ef}$ in the matching probability by $|C_{ef}|$ and multiplying the second increment by $\operatorname{sgn} C_{ef}$. In fact the required change is $-B_{ef}C_{ef}$, and $B_{ef}\ge0$. Write $u_m=u(T_m)$. Shrink the interval until $u+d/c\le(1+u_m)/2$. Then
+\[
+ \sup_e\sum_{f\ne e}w_{ef}\le
+ \frac{4 S[2(u-a)d/c+(d/c)^2]}{c'(1-u_m)^2}.
+\]
+This tends uniformly to zero. The matching proof therefore gives a common completion saturating every witness, including when correlations change sign. This argument requires simple decorating edges: two distinct wall constraints can then always be satisfied together.
+
+For example, suppose $\sup_i\sum_j|K_{ij}|\le D<\infty$ and $\sup_i\sum_j\tanh|K_{ij}|\le\alpha<1$. Each specified sign conditional on the rest has probability at least $r=(1+e^{2D})^{-1}$, so $c=r$, $c'=r^4$ suffice by sequential conditioning. A neighbor flip changes the single-site law in total variation by at most $\tanh|K_{ij}|$. The comparison argument of Sec.~\ref{weak} with this symmetric influence matrix bounds $|C_{ef}|$ by the sum of entries of its resolvent $(I-M)^{-1}$ between the two endpoint sets. Summing over $f$ costs at most $2\Delta/(1-\alpha)$ for decorating degree $\Delta$. This includes frustrated triangles with net negative Ising couplings. For any fixed $g>0$ and bounded decorating degree, taking $J'_{ij}=-T_m K(T_m)$ on decorated bonds gives zero effective coupling at $T_m$; an open neighborhood of these couplings works by the same strict bound. This last construction changes the Hamiltonian and does not prove a window for all $g$ on the unmodified square lattice.

@@ -1,0 +1,51 @@
+\section{A uniform quantum magnet in the thermodynamic limit}
+\input{bulkfig.tex}
+Take the nearest-neighbor chain with $J=1$, $g_i=g>0$ and $k_B=\hbar=1$. Every spin moves under the Hamiltonian; none of the neighboring $Z$'s is conserved. At site $i$ write $S_i=(Z_{i-1}+Z_{i+1})/2$, $A_i=S_i^2$, and take $\lambda_i=2$. The test becomes
+\begin{align}
+ W_i&=V_i/4=A_i(X_i-I)+S_i Z_i,\nonumber\\
+ W_i&=M_i-\ddot X_i/16,\qquad M_i=N_i/4.\label{chainid}
+\end{align}
+The projector $A_i$ asks whether the two neighbors agree. Static pairs fix how often they agree and how the center aligns with them. What is missing is the transverse moment \emph{when they agree}: $A_iX_i$ contains $Z_{i-1}X_i Z_{i+1}$. In equilibrium this conditional moment is fixed by the absence of acceleration. With $C_P(r)=\langle P_0 P_r\rangle-\langle P_0\rangle^2$, the Gibbs value is
+\begin{align}
+ w&=\langle W_i\rangle=\langle M_i\rangle\nonumber\\
+ &=(1+g/2)C_Z(1)-\tfrac12[1+C_Z(2)+gC_Y(1)].\label{ring}
+\end{align}
+Here the $Y,Z$ means vanish. The same expression with raw spatially averaged pair moments gives the average of $M_i$ for an arbitrary input.
+
+\textbf{Main result.} On the infinite line, the thermal state has a translation-invariant free completion for all pairs at all distances, yet $w>0.001$ throughout the region in Fig.~\ref{fig:bulk}, including
+\begin{equation}
+ .35\le g\le .55,\quad 1.035\le T-1.30g\le1.055 .\label{strip}
+\end{equation}
+The completion is a probability law on products of Pauli eigenstates. In contrast, even entangled stabilizer mixtures obey $\langle W_i\rangle\le0$. Thus three is the minimum static correlation order that can certify magic here. One local balance equation reduces it to two. These statements also hold with the exact Gibbs moments of all sufficiently large periodic chains \cite{sm}.
+
+At $(g,T)=(.50,1.68)$, $C_Z(1)\simeq.510802$, $C_Z(2)\simeq.266799$ and $C_Y(1)\simeq-.011294$, giving $w\simeq.00792644$. Every free completion starts with zero slope and $\langle\ddot X_i\rangle>0.1268$. With only the three pair averages and an upper bound on the average curvature, certification still works whenever $\langle\bar M\rangle>\langle\ddot{\bar X}\rangle/16$. The impossibility result grants access to \emph{more} static information than this test uses.
+
+\subsection{Why all distances can agree}
+Matching any finite list of pairs does not by itself settle the infinite problem. The construction separates the strong short-range correlations from a weak but infinite remainder. The free-fermion solution \cite{barouch} gives the target mean and connected correlations. First divide the chain into twelve-site blocks with a random offset and draw independent Pauli product configurations within the blocks. Crucially, we center the Bloch vectors at each position in a block, not just on average over offsets. Otherwise the offset could induce spurious correlations at arbitrarily large distances.
+
+Let $D_P(r)$ be the resulting connected correlations; they vanish beyond a block. Use this distribution with probability $\alpha$. In the other branch, start at the same transverse mean and correlate disjoint pairs by adding a shared random sign of amplitude $a_0$ along a Pauli axis, with relative sign chosen to repair the residual. The two ends can be arbitrarily far apart. The total probability of matching a given site is
+\begin{equation}
+ \frac{2\sum_{r>0,P}|C_P(r)-\alpha D_P(r)|}{(1-\alpha)a_0^2} .\label{load}
+\end{equation}
+A value at most $1/2$ suffices: assign measurable subsets of the unit interval to the requested pairs in sequence, avoiding previous assignments at either end. At the reference point 40 block configurations, before sign symmetrization, give a value below $.15$ with $\alpha=.96924$, $a_0=.75$. The small remaining weight therefore suffices for \emph{all} distances. The procedure reproduces the data exactly, rather than to the precision of a numerical fit.
+
+The proof uses rational checks on the short-distance determinants and analytic bounds on their tails. For Fig.~\ref{fig:bulk} we interpolate distributions on 513 closed cells, accounting for the covariance between different block means and bounding the curvature of the thermal correlations throughout each cell \cite{sm}. The boundary reflects the certificate, not a thermodynamic singularity or a threshold for magic.
+
+\subsection{Stability, time scales, and resources}
+On all sufficiently large rings, a randomly placed seam contributes a vanishing error to Eq.~(\ref{load}). Uniform thermal clustering \cite{kimura} controls the entire correlation sum. The strict margin also allows sufficiently small, possibly nonuniform interactions of any fixed finite range, including a longitudinal field. One keeps $W_i$ fixed and bounds the change in the double commutator, rather than relying on integrability of the perturbed system. The allowed perturbation and minimum ring size are existence bounds. Separately, an eight-site uniform ring at $g=.8$, $T=2$ has $w>.007928$ and an explicit completion using 14 symmetry orbits \cite{sm}.
+
+\textbf{One later reading.} At the reference point no reversal or derivative estimate is necessary. For every free completion on the line and on sufficiently large rings,
+\begin{equation}
+ \langle X_i(0.1)\rangle-\langle X_i(0)\rangle>2.26\times10^{-4} .\label{onepoint}
+\end{equation}
+The equilibrium change is zero. Throughout $|g-.5|,|T-1.68|\le10^{-4}$ the same protocol gives a gap above $.000165$. Neither bound assumes a homogeneous input. It also holds for the bulk mean with just spatially averaged initial data. The signal is small: a generic norm estimate loses it to unknown higher derivatives. Instead we bound the curvature and higher terms together on overlapping four-spin regions, checking every pure stabilizer there \cite{sm}. This tests the input even if evolution can generate magic.
+
+\textbf{A controlled alternative.} If spatially patterned pulses are available but the detector reports only mean magnetization, the missing triple can be selected directly. Independently at each $j$, include $K_j=Z_{j-1}X_jZ_{j+1}$ in a product with probability $1/2$. Apply this product of single-spin Paulis before evolution. Averaging removes strings anticommuting with any $K_j$. Of the Pauli strings in the evolving magnetization only translates of $ZXZ$ survive on the line. At $t=.7$ the mean is approximately $-.6861853\langle\bar K\rangle_{\rm in}$, with a certified free--thermal separation above $.01087$ at the reference point. The same pulses and time give a gap above $.00113$ throughout the certified region: the coefficient depends on field but not temperature, and stays below $-.5668$ \cite{sm}. This test uses initial $X$ and two distances of $ZZ$. The pulsed Gibbs state need not be stationary.
+
+The hidden resource is extensive. On disjoint triples, random Pauli measurements give a score in $[-3,1]$ with mean $w_i=\langle W_i\rangle$. For free states its conditional mean remains nonpositive after every previous result. The relative entropy chain rule and Pinsker's inequality therefore give, in nats,
+\begin{equation}
+ \min_{\sigma\in{\rm STAB}}D(\rho\Vert\sigma)\ge\tfrac18\sum_{i\ {\rm selected}}[w_i]_+^2 .
+\end{equation}
+Moreover, measuring both neighbors in $Z$ and keeping agreements gives, after a sign correction, a qubit with $x+z=1+w_i/\langle A_i\rangle>1$. For any fixed target infidelity, clustering lets us run finite distillation circuits on separated triples and recover a positive density of qubits with that marginal accuracy with high probability \cite{sm}. The outputs may remain correlated. This does not establish a nonzero rate for producing a joint pure product with vanishing error.
+
+What forces free alternatives to move? To isolate the mechanism and find the entire time trace, we now let the neighboring spins act as conserved local fields.

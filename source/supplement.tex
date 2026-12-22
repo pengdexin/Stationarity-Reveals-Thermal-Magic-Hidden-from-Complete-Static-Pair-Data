@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,hyperref,mathpazo}
+\hypersetup{hidelinks,pdftitle={Supplemental Material: Stationarity Reveals Thermal Magic Hidden from Complete Static Pair Data},pdfauthor={Dexin Peng}}
+\newcommand{\E}{\mathbb E}\newcommand{\Cov}{\operatorname{Cov}}\newcommand{\osc}{\operatorname{osc}}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\ST}{\mathrm{STAB}}\newcommand{\pr}{\Pr}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\allowdisplaybreaks
+\title{Stationarity Reveals Thermal Magic Hidden from Complete Static Pair Data\\[4pt]\large Supplemental Material}
+\author{Dexin Peng\\ Independent Researcher\\ \texttt{dexin.peng@tutamail.com}}
+\date{December 22, 2026}
+\begin{document}\maketitle
+\input{chain.tex}
+\clearpage
+\section{Decorated magnets: set-up and precise claims}
+Units are $J=k_B=\hbar=1$. On a finite simple bipartite graph $G=(V,E)$, $\Delta\le4$, place qubits on vertices and edges. Take
+\[
+ H_h=-\sum_{e=ij}[(Z_i+Z_j)Z_e+gX_e]-h\sum_{i\in V}X_i,\qquad g=2(\sqrt2-1).
+\]
+Write $R=\sqrt{4+g^2}$, $\beta=1/T$, $(a,b)=(g,2)\tanh(\beta R)/R$, $u=\tanh(\beta g)$, $d=a+b-1$, $K=\frac12\log[\cosh(\beta R)/\cosh(\beta g)]$, $x=\tanh K$. Set $T_m=R/\operatorname{arctanh}[R/(2+g)]$. Throughout, a completion is a single global state with the prescribed one- and two-site reduced density matrices, without a promise of being Gibbs. At $T=T_m$ the thermal state is itself on the free boundary; strict dynamical separation is asserted only for $T<T_m$.
+
+\begin{theorem}\label{main}
+Set $T_0=1.90$ on an even square torus of side $L\ge4$, and $T_0=2.05$ on other graphs in this class. For $T_0\le T\le T_m$, the pair data at $h=0$ admit a completion by a mixture of product stabilizer states; for the strict dynamical separation below we use $T_0\le T<T_m$. The completion can be chosen as a mixture of products of local Bloch vectors strictly inside the stabilizer octahedron, with a graph-independent margin. For every compact subinterval of $[T_0,T_m)$, including a singleton, there is $h_*>0$ independent of graph size for which pair compatibility persists at $|h|<h_*$. For nonempty $E$, a single triple then excludes every stabilizer mixture. No separability claim is made about the actual state for $h\ne0$, and the existence statement does not provide a numerical value of $h_*$.
+\end{theorem}
+The interval is sufficient, not optimal. For $h=0$, conditional on the vertex signs $s$, the decorating spins are independent with vectors $(x_e,0,z_e)$, where
+\[
+ A_e=(1+s_i s_j)/2,\qquad x_e=u+(a-u)A_e,\qquad z_e=b(s_i+s_j)/2.
+\]
+Tracing them gives the vertex law $\mu(s)\propto\exp(K\sum_e s_i s_j)$. This proves separability. The condition $a+b\le1$ gives a free conditional decomposition. If $d>0$, measuring the endpoints of any edge and retaining aligned signs produces, after an $X$ correction, $(a,0,b)$, which is nonfree. Thus $T_m$ is exact at $h=0$ when $E\ne\varnothing$. With $A_e$ promoted to a projector, define
+\[
+ W_e=A_e(X_e-I)+(Z_i+Z_j)Z_e/2.
+\]
+Every stabilizer mixture gives $\langle W_e\rangle\le0$: measuring the endpoint $Z$'s is free, opposite signs contribute zero, and aligned signs obey $\langle X_e\rangle+s_i\langle Z_e\rangle\le1$. At $h=0$, $\langle W_e\rangle=p_e d$, where $p_e=\E A_e\ge1/2$.
+
+\input{dynamics.tex}
+\section{The size-independent estimate}\label{uniformbound}
+\begin{lemma}\label{row}
+For $y=9x^2<1$, writing $C_{ef}=\Cov(A_e,A_f)$, one has
+\[
+ 0\le C_{ef},\qquad p_e\le\frac12\left(1+\frac{x}{1-y}\right),\qquad
+ \sum_{f\ne e} C_{ef}\le S(x):=\frac{y(3-y)}{4(1-y)^2}.
+\]
+\end{lemma}
+\begin{proof}
+Nonnegativity is Griffiths' second inequality for spin products (GKS), not FKG for increasing spin events. Delete $e=ij$ to get $D$, let $r=\langle s_i s_j\rangle_D$, and temporarily vary all other couplings together, holding $K_e$ fixed. Reinsertion gives $c_e=\langle s_i s_j\rangle_G=(x_e^*+r)/(1+x_e^*r)$ where $x_e^*=\tanh K_e$. Hence $4\sum_{f\ne e}C_{ef}=\partial_K c_e\le \partial_K r$ for this variation, by GKS. We evaluate at equal couplings after differentiation.
+
+For a subgraph $F$ write $P_F=\sum_{B\subseteq E(F):\partial B=\varnothing}x^{|B|}$ for its even polynomial. In the high-temperature expansion of $r$ the numerator has sources $i,j$. Fix an order of incident edges at every vertex. Starting at $i$, inspect previously unexamined edges in order until the first occupied one, cross it, and repeat until first hitting $j$. No edge is inspected twice. Until termination the unexamined occupied edges have odd degree at the current vertex and at $j$, so the procedure cannot get stuck. The resulting trail $\gamma$ need not be vertex-simple. Let $F_\gamma$ consist of the uninspected edges. Every even subset there gives exactly the same inspection history when joined to the crossed edges. Thus
+\[
+ r=\sum_\gamma x^{|\gamma|} Q_\gamma,\qquad Q_\gamma=P_{F_\gamma}/P_D\in[0,1].
+\]
+Crucially, $\partial_K Q_\gamma\le0$. Indeed, $\partial_K\log P_F=\sum_{uv\in E(F)}(\langle s_u s_v\rangle_F-x)$. On retained edges the correlations increase upon restoring missing edges by GKS; each extra term in $D$ is nonnegative by comparison to the single edge. This justifies the derivative estimate without differentiating a pointwise inequality.
+
+Only odd lengths $m\ge3$ occur. At most $3^{m-1}$ trails have length $m$: the starting degree is at most three, each subsequent step has at most three choices, and the last edge to $j$ is forced in a simple graph. This includes winding trails. Thus $r\le xy/(1-y)$, $c_e\le x+r$, and
+\[
+ \partial_K r\le(1-x^2)\sum_{k\ge1}(2k+1)y^k\le y(3-y)/(1-y)^2.
+\]
+\end{proof}
+No thermodynamic derivative, finite-size comparison, or approximation of the Ising specific heat is used.
+
+\input{torus.tex}
+\section{Certificate map and finite-volume uniformity}\label{certmapdec}
+The analytic part of the decorated-graph argument consists of the conditional Gibbs decomposition, the octahedral witness inequality, the exact torque solution, the trail bound in Lemma~\ref{row}, and the matching construction. The remaining numerical claims are finite exact checks: \texttt{verify.py} checks the endpoint formulas and trail bounds; \texttt{certify.py} checks the $8$-site ring certificate; \texttt{check\_v3.py} and \texttt{quantum\_check.py} check the finite readout and entropy inequalities; and the integer input files are never produced by a solver during verification. The displayed decimal values are rounded summaries of rational inequalities.
+
+For completeness, the ring reduction used in the clustering step folds a ring about the support of one local observable. Each folded site has local dimension at most four, the interaction range is unchanged up to the fixed support radius, and the local interaction strength increases by at most a factor of two. The clustering constants in the cited finite-range theorem therefore depend only on the temperature bound, interaction range, and local strength, not on the ring length. This gives a summable bound uniform in all sufficiently large rings; it does not, by itself, give an explicit threshold for the smallest allowed ring.
+\section{One common completion}\label{deccomp}
+Start with $s$ drawn from $\mu$. Choose $\epsilon=0$ for the simplest version, or $\epsilon=.001$ on the tori and $\epsilon=.01$ otherwise to leave room. Put
+\begin{align*}
+ q_e&=(d+\epsilon)/(1-p_e),& v_e&=u+p_e q_e,& t_e&=u-a+q_e,\\
+ x'_e&=v_e-t_e A_e,& L_e&=1-v_e-\epsilon,& B_{ef}&=t_e t_f-(u-a)^2.
+\end{align*}
+The aligned value is $1-b-\epsilon$. Since $x'_e-x_e=q_e(p_e-A_e)$, the means are unchanged. Mixed $XZ$ moments vanish by global sign symmetry. All $Z$ data are kept. For $e\ne f$ the excess in $XX$ is exactly $B_{ef}C_{ef}$; no constant term survives. Also $u\ge a$ since $\tanh z/z$ decreases.
+
+\textbf{Elementary version.} Draw a random matching on the set of decorating spins, independent of $s$, with inclusion probabilities
+\[
+ w_{ef}=\frac{B_{ef} C_{ef}}{L_e L_f\Pr(A_e=A_f=0)}\quad(e\ne f),\qquad w_{ee}=0.
+\]
+For each matched pair draw a fresh fair sign; add $+L_e$ times the sign to $x'_e$ if $A_e=0$, and subtract $L_f$ times the same sign from $x'_f$ if $A_f=0$. Use a fixed orientation. Unmatched spins receive no increment. Local vectors remain in the octahedron: on opposite ends $|v_e\pm L_e|\le1-\epsilon$, and on aligned ends $|x'_e|+|z_e|=1-\epsilon$. Cross-pair increments have zero product mean even for dependent matching indicators. The desired correction is now exact. Every conditional product of these local mixed states can be refined into a classical mixture of pure product stabilizers. All terms containing $Y$ vanish; the vertex spins are $Z$ eigenstates.
+
+\textbf{Uniform arithmetic.} For the general bipartite case starting at $2.05$,
+\[
+ x<.197,\quad K<.2,\quad 0\le d<.025,\quad u<.384,\quad a>.292,\quad b<.725.
+\]
+The maxima follow at $T=2.05$ by monotonicity, including $K$ since $R\tanh(\beta R)>g\tanh(\beta g)$. The minimum of $a$ occurs at $T_m$. The script \texttt{verify.py} checks the endpoints with rational bounds on exponentials. Lemma~\ref{row} gives $p_e<.652$ and $S<.547$. More precisely using $x=.197$ in the lemma gives $p_e\le.651372$, whence $q_e<.101$, $v_e<.451$, $L_e>.539$. Since $\Pr(A_e=A_f=0)=(1-p_e)(1-p_f)+C_{ef}$,
+\begin{equation}\label{cap}
+ \sup_e\sum_{f\ne e}w_{ef}\le\frac{.547\times.101\times.285}{(.348\times.539)^2}<.448<1/2.
+\end{equation}
+\textbf{Square tori.} Starting at $1.90$, $K<.226$, $x<.2221$, $d<.064$, $b<.753$, $u<.411$, $u-a<.099$. All upper bounds follow at $T=1.90$, since in particular $\partial_\beta(u-a)=g[\operatorname{sech}^2(\beta g)-\operatorname{sech}^2(\beta R)]>0$. The rational certificate uses the same geometric remainder after degree 32 as in the general case. Thus $q_e<.180$, $v_e<.526$, $L_e>.473$ and
+\[\sup_e\sum_{f\ne e}w_{ef}\le\frac{.269\times.180\times.378}{(.363\times.473)^2}<.621<2/3.\]
+\textbf{Matching existence.} Both cases follow from the matching polytope theorem of J. Edmonds [J. Res. Natl. Bur. Stand. B \textbf{69}, 125 (1965)]. Degree sums are at most $2/3$; for every odd set of size $k\ge3$ the internal weight is at most $k/3\le(k-1)/2$. These inequalities and nonnegativity ensure a convex combination of matchings. For row sums below $1/2$ one may instead allocate each pair a subset of $[0,1]$ of length $w_{ef}$ avoiding previous assignments at either endpoint: the excluded measure is at most $1-2w_{ef}$. A uniform point then selects a matching. The latter argument alone does not establish the enlarged window.
+
+\textbf{Extension beyond bipartite geometry at $h=0$.} Fix $g>0$ and a maximum degree $\Delta\ge 2$ with $(\Delta-1)\tanh K(T_m)<1$. For any finite simple graph of this degree bound, the trail argument remains valid with lengths $j\ge2$ of either parity and counts $(\Delta-1)^{j-1}$. Hence the off-diagonal row is at most $[(1-z)^{-2}-1]/4$ with $z=(\Delta-1)x$, uniformly bounded near $T_m$. The one-site Ising conditional law gives $1-p_e\ge(1+e^{2\Delta K})^{-1}$ by conditioning on every vertex except one endpoint. Use the elementary construction with $\epsilon=0$. Then $q_e=O(d)$, $v_e\to u(T_m)<1$ uniformly, so the matching row is $O(d)$. This supplies a graph-independent window below $T_m$ and, by using its upper excess in place of $.025$ in the rescaling below, the same quadratic entropy order with adjusted constants. At the chosen $g$, $5\tanh K(T_m)<.91$ includes degree six. No claim about the full interval $[2.05,T_m)$ or the field perturbation for these extra graphs is intended.
+
+\input{entropy.tex}
+\section{A uniform interior margin}\label{int}
+For the field extension we need room on the vertices too. Set $(\epsilon,\lambda)=(.001,.9995)$ on the tori or $(.01,.99)$ in the general case. For each incidence $i\in e$ draw a separate tag $\tau_{ie}=\pm1$ of conditional mean $\lambda s_i$, independently given $s$. Put $D_e=\mathbf1\{\tau_{ie}\ne\tau_{je}\}$ and replace the pre-increment coordinates by
+\[
+ \widetilde x_e=v_e-\tfrac12 t_e(1+\tau_{ie}\tau_{je}/\lambda^2),\qquad
+ \widetilde z_e=b(\tau_{ie}+\tau_{je})/(2\lambda).
+\]
+Conditional means are $x'_e,z_e$; distinct edges use independent tags even if incident. Apply the matched increments on $D_e=1$ instead of $A_e=0$, and replace the probability in $w_{ef}$ by $\E D_eD_f$. This denominator still works: $\E D_e\ge1-p_e$ and $\Cov(D_e,D_f)=\lambda^4 C_{ef}$ for distinct edges. Both row estimates remain valid. Relative to ideal coordinates evaluated on the tags themselves, the extra local $\ell_1$ cost is at most
+\[
+ b(\lambda^{-1}-1)+(t_e/2)(\lambda^{-2}-1)<\begin{cases}.000517 &\text{on the tori},\\ .0093 &\text{in the general case}.\end{cases}
+\]
+Hence every decorating vector has margin at least $.00048$.
+
+Introduce hidden signs $r_e$ by $e^{Ks_i s_j}=\frac12e^{-K}\sum_{r_e=\pm1}e^{H r_e(s_i+s_j)}$, $H=\operatorname{arcosh}(e^{2K})/2$. This is a factorization of the joint law, with tags still sampled from $s$. Given $r,\tau$, the vertex spins are independent with means
+\[
+ m_i=\tanh\!\left(H\sum_{e\ni i}r_e+\operatorname{arctanh}(\lambda)\sum_{e\ni i}\tau_{ie}\right).
+\]
+All decorating vectors now depend only on tags, matching and signs. Integrate out $s$ conditionally and use vertex vectors $(0,0,m_i)$. This changes no state. A common margin is
+\[
+ \eta=\min\{.00048,1-\tanh[4(.512+\operatorname{arctanh}(.9995))]\}>0
+\]
+since $H<.512$. This is a conservative existence bound, not an experimental tolerance.
+
+\textbf{Interior lemma.} Let $m_i^\alpha$ denote a one-site mean and $C_{ij}^{\alpha\gamma}$ a connected Pauli moment on distinct sites (now all physical spins). Any changes satisfying
+\[
+ \max_i\|\Delta m_i\|_1\le\eta/2,\qquad
+ \max_i\sum_{j\ne i,\alpha,\gamma}|\Delta C_{ij}^{\alpha\gamma}|\le\eta^2/8
+\]
+retain a product-stabilizer completion. Shift all latent vectors by $\Delta m_i$, which leaves their connected cross moments unchanged. Independently draw a matching with weights $4\sum_{\alpha,\gamma}|\Delta C_{ij}^{\alpha\gamma}|/\eta^2$. Given a match choose an axis pair proportionally to the absolute entries. Add shared fair signs of amplitude $\eta/2$ on the selected axes with relative sign fixed by the entry. The increments have precisely the desired cross covariances, zero mean, and preserve the octahedra. This argument uses connected, not raw, moments.
+
+\section{Breaking vertex conservation without losing pair compatibility}\label{weak}
+We give the details of uniformity because continuity of fixed-size density matrices alone does not suffice. Take $h\ge0$; changing its sign is a vertex Pauli conjugation. The following path argument uses only bounded degree, $K$ as above and $4\tanh K<.889$.
+
+\textbf{Path measure.} Expand the transverse terms in imaginary time in the $Z$ basis. A single closed worldline with field $c$ has measure $\nu_c$: sum over initial signs and even numbers $k$ of flips with weight $c^k\,dt_1\cdots dt_k$ on $0<t_1<\cdots<t_k<\beta$. Its mass is $2\cosh(\beta c)$. Bond interactions give the exponential of the integrated longitudinal interaction. Integrating the decorating paths leaves the vertex path Gibbs law with base measures $\nu_h$ and edge factors
+\[
+ F(s,t)=\int\nu_g(dz)\exp\!\int_0^\beta(s+t)z\,du.
+\]
+For arbitrary boundary paths $2\cosh(\beta g)\le F(s,t)\le2\cosh(\beta R)$. The lower bound is Jensen by spin inversion. For the upper bound expand the exponential in moments of the free decorating path. Odd moments vanish, and even time-ordered moments are nonnegative: in the $X$ basis each $Z$ insertion swaps the two eigenvectors with matrix element one and propagation factors are positive. Replacing each $s+t$ by $2$ bounds every term and gives the constant-field partition function. The expansion is absolutely convergent. Thus $\log F$ has range at most $2K$. Replacing a single neighbor changes the log weight by a function with oscillation at most $4K$. A positive tilt of log oscillation $D$ changes total variation by at most $\tanh(D/4)$: bound the mean absolute deviation of the likelihood ratio from one by its endpoint chord and optimize over endpoints with ratio $e^D$. Thus $M=x\,\mathrm{Adj}(G)$ is an influence matrix with row norm $\alpha\le4x<.889$, uniformly in $h$.
+
+\textbf{Comparison and clustering.} Put $B=\sum_{k\ge0}M^k$. For bounded local functions with coordinate oscillations $\delta_i f$, comparison gives $|\mu f-\mu' f|\le\sum_{ij}\delta_i f B_{ij} b_j$ if the two single-site kernels differ by at most $b_j$ in total variation at a common boundary. For completeness, start from a coupling of the stationary laws and update one uniform random site in both by maximal coupling. The mismatch vector after an update is bounded by $[(1-1/n)I+M/n]$ times the old one plus $b/n$, $n=|V|$. Iteration and telescoping give the assertion. Conditioning one law on a set $S$ and taking $b_j=\mathbf1_{j\in S}$ gives a covariance bound with a second bounded function supported on $S$, by multiplying the resulting oscillation by its sup norm. Complex functions follow by components. At common boundary, conditioning the $h$ kernel on no flips gives exactly the zero-field-in-$X$ vertex kernel. The ratio of the largest to smallest possible product of four edge factors at a site is at most $e^{8\beta}$. Thus $b_j\le e^{8\beta}(\cosh(\beta h)-1)$ when comparing to $h=0$.
+
+\textbf{Off-diagonal observables.} Closed paths alone do not represent $X,Y$ insertions. For a local Pauli string with flipped set $U$ (the $X,Y$ sites), cut the trace at time zero. On $U$ replace the even path sum by an odd one, with initial sign summed and the unit-modulus matrix element of the Pauli at the cut; $Z$ contributes its initial sign. This follows by inserting the computational basis at the cut. Given all exterior closed paths, divide this local integral by the original closed integral on the support. If a vertex belongs to the support, include all its incident decorating sites in the integrated block. Then the ratio is a bounded function of the exterior vertex paths only, supported within distance one of the block's vertices (or the endpoints for a decoration). Its expectation in the original vertex law equals the Pauli moment: integrating out the original block cancels its denominator. For separated blocks with no edge between them the ratio for the union factorizes.
+
+For strings of at most three sites the enlarged blocks have uniformly bounded size. Each longitudinal exponential in the local integral lies between $e^{-m\beta}$ and $e^{m\beta}$ with $m$ the number of incident exchange terms. Single-line masses for even and odd sectors are $2\cosh(\beta c)$ and $2\sinh(\beta c)$. These bounds give a uniform positive denominator and a uniform bound and continuity in $h$ of the ratio (the flip series converges absolutely, uniformly for bounded fields). Comparison therefore gives uniform convergence of every fixed one-, two-, and three-site expectation as $h\to0$, regardless of separation.
+
+For distant sites the connected moment is the covariance of the two block ratios. It is bounded by a constant times $\sum_{i\in S_1,j\in S_2} B_{ij}$ on their vertex neighborhoods. Each vertex occurs in only a bounded number of these neighborhoods. For distance at least $r$ between the neighborhoods, the row tail after summing over all such second sites is bounded by a constant times $\alpha^r/(1-\alpha)$. There is no extra shell-growth factor. At fixed $r$ there are boundedly many near sites, so uniform convergence on them and then the tail bound give
+\[
+ \lim_{h\to0}\sup_{G,i,T}\sum_{j\ne i,\alpha,\gamma}|C_{ij}^{\alpha\gamma}(h)-C_{ij}^{\alpha\gamma}(0)|=0.
+\]
+Here $T$ ranges over the interval of Theorem~\ref{main}. The interior lemma now proves compatibility. Continuity of $W_e$ and its strictly positive lower bound on a compact subinterval prove the separation. The same mixing estimate excludes long-range longitudinal order. We have not optimized $h_*$.
+
+\textbf{Entropy separation at nonzero field.} Drop isolated vertices by tracing them out; relative entropy can only decrease. On the remaining graph $n_v\le 2m$. Let a free state $\sigma$ match the pair data of $\rho_h$. Comparing its divergences to the two Gibbs states gives
+\[
+ D(\sigma\Vert\rho_h)=D(\sigma\Vert\rho_0)-\beta h\sum_i\langle X_i\rangle_{\rho_h}+\log(Z_h/Z_0).
+\]
+The last term is nonnegative by convexity and evenness of the log partition function. In fact $|\langle X_i\rangle_{\rho_h}|\le\beta |h|$: vary only the field on vertex $i$ from zero. The magnetization starts at zero by $Z_i$ conjugation; its derivative is $\beta$ times the Duhamel variance, bounded by the ordinary variance times $\beta$ by the logarithmic--arithmetic mean inequality in the Gibbs eigenbasis. By vertex dephasing and subadditivity relative to the conditional thermal product, each aligned qubit costs at least $d^2/4$ by Pinsker: its distance in trace norm to the thermal qubit is at least $d/\sqrt2$ by the supporting plane. This argument still gives $D(\sigma\Vert\rho_0)\ge(d^2/4)\sum_e\langle A_e\rangle_{\rho_h}$, since it only uses freeness and the vertex law of the first argument. Shrink $h_*$ so each alignment probability exceeds $1/3$ by continuity. Thus the equal-energy deficit per edge for $H_h$ is at least $d^2/12-2\beta^2 h^2$, positive after a further uniform shrinkage on a compact interval. This is not a determination of a shifted threshold.
+
+\input{fieldproof.tex}
+
+\section{Independent inputs and a statistical test}\label{steane}
+On the square torus write $N=|V|$, $|E|=2N$. Read vertex $Z$'s and keep all aligned edges; correct negative signs by $X$. For each retained site independently choose $X$ or $Z$ uniformly and record $r_e=\pm1$. Set $n=\sum A_e$. Reject if $n<N$; otherwise accept for $\bar r\ge1/2+\delta$, $\delta=d/4$. At $h=0$ the corrected input is exactly a product conditional on any vertex record. The shortage probability is at most $(\cosh K)^{-2N}$: a negative sum of bond signs has Boltzmann weight below one and the even expansion lower bounds the partition function by $2^N(\cosh K)^{2N}$. Given sufficient supply the mean is $1/2+d/2$, so failure adds at most $e^{-Nd^2/32}$. For every global stabilizer mixture even after any past settings and outcomes each next conditional mean is at most $1/2$. The bounded-increment Hoeffding supermartingale bound gives false acceptance $\le e^{-n\delta^2/2}$ conditional on a sufficient vertex record, with no independence assumption on the state.
+
+At $T=1.90$, $\lceil 32\log(100)/d^2\rceil=36\,202$ counts retained spins, not lattice preparations. One can pool a predetermined number of copies and condition on their vertex records, rejecting shortages. This ideal static test assumes trusted Pauli axes, feedback and fresh random settings. It is not a sample estimate for either time-domain test.
+
+At small $h$ the retained inputs need not be independent. The count and $\sum_e A_e(r_e-1/2-\delta)$ are sums of bounded local readouts. The latter has per-edge expectation $\langle W_e\rangle/2-\delta\langle A_e\rangle$, positive at zero field; $p_e\ge(1+x)/2>1/2$. Both margins persist by uniform continuity. For disjoint far triples, classical outcome products are the quantum expectations of the products of their local first-moment operators (feedback is local to the triple). The block argument above applies to each triple, so both variances are $O(N)$. Chebyshev gives rejection $O(1/N)$, sufficient here. We do not claim an exponential rejection estimate at nonzero field.
+
+At $h=0$, choose the first $N$ corrected spins in a fixed order on success. They form the same tensor product for every successful record. Independently applying a Hadamard with probability one half gives identical coordinates $z=(1+d)/2>1/2$ along $X,Z$. Projection onto the Steane code and decoding has success $(1+14z^4)/64$ and maps both Bloch coordinates $z$ to $f(z)=(7z^3+8z^7)/(1+14z^4)$. In the CSS projector the two simplex words each have weight zero or four; intersecting $X,Z$ supports vanish in expectation. For logical $X$ use the complement of the $X$ word, leaving seven weight-three terms and eight weight-seven terms. Logical $Z$ is symmetric. The numerator of $f(z)-z$ factors as $z(z^2-1)(2z^2-1)(4z^2-1)$. Iteration converges uniformly on the interval from this initial value to the pure endpoint to $1/\sqrt2$: it increases strictly below this endpoint and the iterated continuous functions converge monotonically to a constant. This is the Hadamard-type distillation step of Reichardt [quant-ph/0411036].
+At fixed temperature and fixed target qubit error, a finite depth $k$ suffices. On disjoint groups of $7^k$ inputs the probability of all projections succeeding is at least $64^{-(7^k-1)/6}$. Independent groups therefore yield a positive density with high probability. This says nothing about constant yield as the target error vanishes.
+\input{audit.tex}
+\input{quality.tex}
+\clearpage
+\input{extra.tex}
+\end{document}

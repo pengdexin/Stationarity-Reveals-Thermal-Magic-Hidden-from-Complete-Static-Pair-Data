@@ -1,0 +1,28 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>=stealth]
+\node[anchor=west,ink] at (0,5.06){\textbf{(a)} Uniform Ising chain: certified region};
+\begin{scope}[shift={(.90,.76)},x=.115cm,y=.041cm]
+\begin{scope}[shift={(-62,-280)}]
+\foreach \y/\v in {290/1.45,310/1.55,330/1.65,350/1.75,370/1.85}{\draw[gray!28](62,\y)--(122,\y);\node[left]at(62,\y){$\v$};}
+\input{meshplot.tex}
+\fill[ink] (70,298)--(110,350)--(110,354)--(70,302)--cycle;
+\draw[ink,->](62,280)--(62,375) node[right]{$T$};
+\draw[ink,->](62,280)--(124,280)node[right]{$g$};
+\foreach \x/\v in {70/.35,80/.40,90/.45,100/.50,110/.55,120/.60}{\draw(\x,280)--++(0,-2)node[below]{$\v$};}
+\fill[rust,draw=white] (100,336)circle(2.4pt);
+\draw[rust,<-](101,335)--(106,315)node[below]{$(.50,1.68)$};
+\node[anchor=west,sea] at (64,361){513 closed cells};
+\node[anchor=west,ink] at (64,346){inner band};
+\end{scope}\end{scope}
+\node[anchor=west,ink] at (0,-.14){\textbf{(b)} At the reference point};
+\node[anchor=west] at (.05,-.67){Static data};\node[anchor=west] at (3.02,-.67){Gibbs};\node[anchor=west] at (5.03,-.67){Free completion};
+\draw[gray!55](.1,-.94)--(7.95,-.94);
+\node[anchor=west] at (.05,-1.24){All $\rho_i,\rho_{ij}$};\node[ink]at(5.15,-1.24){identical at every distance};
+\draw[gray!55](.1,-1.54)--(7.95,-1.54);
+\node[anchor=west] at (.05,-1.85){$\langle\ddot X_i(0)\rangle$};\node[sea] at (3.56,-1.85){$0$};\node[rust]at(6.33,-1.85){$>0.1268$};
+\draw[gray!55](.1,-2.15)--(7.95,-2.15);
+\node[anchor=west]at(.05,-2.46){$\Delta X_i(0.1)$};\node[sea]at(3.56,-2.46){$0$};\node[rust]at(6.33,-2.46){$>0.000226$};
+\end{tikzpicture}
+\caption{Static compatibility and torque imbalance on the infinite line. (a) Every point in the shaded region admits a common free completion and has $w>0.001$. Dark shading denotes Eq.~(\ref{strip}). White space is undecided by this certificate. The dot has a separate, sharper bound. (b) Both bounds apply to \emph{every} free completion, including entangled ones. $\Delta X_i(t)$ denotes the change in the mean under the unmodified Hamiltonian.}\label{fig:bulk}
+\end{figure}

@@ -1,0 +1,22 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize,x=1cm,y=1cm]
+\begin{scope}[shift={(.78,.7)},x=5.85cm,y=5.8cm]
+\fill[ink!9](0,-.29)rectangle(.13307,.27);
+\fill[sea!13](.80,-.29)rectangle(1.04538,.27);
+\fill[gray!16](1.04538,-.29)rectangle(1.20,.27);
+\foreach \x/\v in {0/1.1,.3/1.4,.6/1.7,.8/1.9,1.04538/T_m}{\draw(\x,-.29)--++(0,-.016)node[below]{$\v$};}
+\foreach \y/\v in {-.2/-0.2,0/0,.2/0.2}{\draw[gray!45](0,\y)--(1.2,\y);\node[left]at(0,\y){$\v$};}
+\draw[ink](0,.27)--(0,-.29)--(1.2,-.29)node[right]{$T$};
+\draw[gray,densely dashed](.13307,-.29)--(.13307,.27)node[above,ink]{$T_c$};
+\node[above,sea] at (.92,.27){completion};
+\draw[rust,thick,densely dashed]plot file {pair.dat};
+\draw[sea,very thick]plot file {triple.dat};
+\node[sea,fill=white,inner sep=1pt]at(.6,.223){triple $W_e$};
+\node[rust]at(.37,-.125){pair $B_e$};
+\node[rotate=90]at(1.12,.139){free};
+\fill[sea](.8,.040483)circle(1.35pt);
+\end{scope}
+\end{tikzpicture}
+\caption{Static certification. Curves: witness means on the $4\times4$ vertex torus. Positive values exclude all free states. The vertical line marks the infinite-lattice ordering temperature, not a finite-size singularity. Shading at $1.90\le T<T_m$ marks the proven common completion for all even sizes; its left edge is only sufficient. A negative pair witness alone does not prove compatibility. At and above $T_m$ the Gibbs state is free.}\label{fig:temp}
+\end{figure}

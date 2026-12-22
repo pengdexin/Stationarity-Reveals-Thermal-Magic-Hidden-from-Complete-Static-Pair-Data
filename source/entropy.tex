@@ -1,0 +1,37 @@
+\section{Entropy at fixed pair data: exact forest cost and a loop correction}
+Let $m=|E|>0$ and let $\mathcal F_2$ be the free completions. Since the pair data fix the mean energy, at any field and whenever this set is nonempty,
+\[
+ \Delta_2=S(\rho_h)-\max_{\sigma\in\mathcal F_2}S(\sigma)
+ =\min_{\sigma\in\mathcal F_2}D(\sigma\Vert\rho_h).
+\]
+This is a reverse divergence under marginal constraints, not the usual relative entropy of magic. In the rest of this section take $h=0$, $d>0$, and $v_e\le1$ as in (\ref{cap1}), with $\epsilon=0$. Write $s(x,z)$ for the entropy of a qubit with Bloch vector $(x,0,z)$ and put
+\begin{equation}\label{local}
+ L^{\rm ent}_e=p_e[s(a,b)-s(1-b,b)]+(1-p_e)[s(u,0)-s(v_e,0)].
+\end{equation}
+For any collection $\mathcal P$ of disjoint pairs of decorating sites, each pair corresponding to two edges sharing a vertex, we have
+\begin{equation}\label{cost}
+ \Delta_2\ge\sum_e L^{\rm ent}_e+\tfrac12\sum_{(e,f)\in\mathcal P}(B_{ef} C_{ef})^2,\qquad
+ L^{\rm ent}_e\ge\frac{p_e}{2(1-p_e)}d^2.
+\end{equation}
+The first bound with empty $\mathcal P$ is exact on forests. These statements refer to arbitrary stabilizer mixtures, not just the constructed products.
+
+\textbf{Reference state.} Let $\tau$ use the Gibbs vertex law and the independent conditional vectors $(x'_e,0,z_e)$ \emph{before} the matching correction. It need not match $XX$. Its entropy is $S(\rho_0)-\sum_e L^{\rm ent}_e$. Its energy equals that of $\rho_0$ separately for each bond. Thus $L^{\rm ent}_e$ is the average conditional qubit divergence to the thermal qubit: in the average the terms linear in $\log\rho_{0,e|s}$ cancel since $z_e$ is unchanged and $\E(x'_e-x_e)=0$. Pinsker in nats then gives $[p_e d^2+(1-p_e)(v_e-u)^2]/2$, as stated.
+
+Dephase the vertices of any free completion $\sigma$ in $Z$, obtaining $\bar\sigma$ of no smaller entropy, with the same pair data. Write $\Delta\langle O\rangle=\langle O\rangle_{\bar\sigma}-\langle O\rangle_\tau$. The log of the vertex law is fixed in expectation, as are the conditional normalization terms (functions of $A_e$) and the signed longitudinal terms proportional to $P_e$. The only remaining terms in $\Tr[(\bar\sigma-\tau)\log\tau]$ are
+\[
+ \sum_e (c_A-c_{W,e})\Delta\langle A_e X_e\rangle,\quad
+ c_A=(1-b)\operatorname{arctanh}(r)/r,\quad r=\sqrt{(1-b)^2+b^2},\quad c_{W,e}=\operatorname{arctanh} v_e.
+\]
+Indeed $\Delta\langle X_e\rangle=0$. The witness gives $\Delta\langle A_e X_e\rangle\le0$ since $\tau$ saturates $W_e$. Also $c_A<\beta g\le c_{W,e}$: the aligned log coefficient increases strictly with its positive $X$ coordinate at fixed $b$, and equals $\beta g$ at $a$. Consequently
+\[
+ S(\tau)-S(\sigma)\ge S(\tau)-S(\bar\sigma)\ge D(\bar\sigma\Vert\tau).
+\]
+If $v_e=1$ the wall qubit is forced to be $+X$ by saturation of the wall bound on every branch of positive mass. Restrict to that support, omitting that edge's wall log and using $\Delta\langle A_eX_e\rangle=0$ there. On a forest $\tau$ itself is feasible, proving equality.
+
+\textbf{Shared vertices.} Write $\nu$ for the dephased vertex law. Drop $D(\nu\Vert\mu)$ and use subadditivity relative to the conditional product in $\tau$ to retain the sum of conditional two-qubit divergences on $\mathcal P$. Pinsker and Jensen bound each average below by half the square of the difference between $\langle X_eX_f\rangle_\sigma$ and $\E_\nu x'_e x'_f$. For $e=ij,f=jk$, $4A_e A_f=1+s_i s_j+s_j s_k+s_i s_k$, so this latter average equals $\E_\mu x'_e x'_f$ even when $\nu\ne\mu$. The difference is $-B_{ef} C_{ef}$, proving (\ref{cost}). On the torus pair the outgoing horizontal and vertical edges at each vertex. The covariance is strictly positive: in two independent Ising copies set $t_i=s_i s'_i$. Conditional on $t$, the $s$ law has couplings $K(1+t_i t_j)$. The replica formula for $C_{ef}$ is $\E[(s_i s_j-s'_i s'_j)(s_j s_k-s'_j s'_k)]/8$. It reduces to half the mean of the conditional $s_i s_k$ correlation on the event $t_i=t_k=-t_j$, with zero contribution outside. All contributions are nonnegative. Fix also the fourth plaquette sign to $t_i$; the two-edge alternative path gives correlation at least $\tanh^2(2K)$ by GKS. This sign event has probability uniformly bounded below on the stated interval by finite energy (fix both replicas on four sites, each specified spin has probability at least $(1+e^{8K})^{-1}$). Thus loops force a strictly positive extra cost per edge at fixed $d>0$.
+
+\textbf{Uniform upper bound.} For the tori and the general bipartite class respectively let $d_0=.064,.025$. For $d>0$ rescale the zero-slack increments to $L_e\sqrt{d/d_0}$ and multiply all matching weights by $d_0/d$. The correction is unchanged. The same row bounds apply since $B_{ef}=(u-a)(q_e+q_f)+q_eq_f$ and $(d_0/d)q_e=d_0/(1-p_e)$ fits the corresponding budget. Given the vertex signs and matching, first average the fair signs. This yields independent one- or two-qubit blocks. Each mean shift is bounded by $3d$; in a pair the added $XX/4$ term has trace norm at most $d/d_0\le40d$. By telescoping the product, the total trace norm shift per block is at most $46d$. Thermal reference blocks have smallest eigenvalue at least $\kappa=[(1-\tanh(R/1.90))/2]^2$. For $Q\ge\kappa I$, the scalar log inequality in the two eigenbases gives $D(P\Vert Q)\le\Tr[(P-Q)^2Q^{-1}]\le\|P-Q\|_1^2/\kappa$. Add over blocks and use convexity in the matching to obtain
+\[
+ d^2/2\le\Delta_2/m\le(46^2/\kappa)d^2.
+\]
+At $d=0$ the Gibbs state is free. The order is quadratic also in $T_m-T$ since $d'(T_m)\ne0$. No limiting coefficient or thermodynamic singularity is inferred.

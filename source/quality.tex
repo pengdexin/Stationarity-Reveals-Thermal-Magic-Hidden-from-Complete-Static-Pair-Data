@@ -1,0 +1,23 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=22cm,y=.61cm]
+\node[anchor=west]at(-.02,5.88){(a) Local cost per edge ($10^{-3}$ nats)};
+\foreach \y in {0,2,4}{\draw[gray!35](0,\y)--(.24538,\y);\node[left]at(0,\y){$\y$};}
+\draw (0,5.15)--(0,0)--(.24538,0);
+\draw[teal,very thick]plot file {cost.dat};
+\foreach \x/\v in {0/1.90,.10/2.00,.20/2.10,.24538/T_m}{\draw(\x,0)--++(0,-.1)node[below]{$\v$};}
+\node[right] at (.24538,0){$T$};
+\end{scope}
+\begin{scope}[shift={(7.45,0)},x=22cm,y=1.05cm]
+\node[anchor=west]at(-.025,3.415){(b) Twirled input error (\%)};
+\foreach \y/\v in {0/12,1/13,2/14}{\draw[gray!35](0,\y)--(.24538,\y);\node[left]at(0,\y){$\v$};}
+\draw(0,2.98)--(0,0)--(.24538,0);
+\draw[gray,dashed](0,2.64466)--(.24538,2.64466);
+\begin{scope}[shift={(0,-12)}]\draw[red!70!black,very thick]plot file {input.dat};\end{scope}
+\foreach \x/\v in {0/1.90,.10/2.00,.20/2.10,.24538/T_m}{\draw(\x,0)--++(0,-.06)node[below]{$\v$};}
+\node[right] at (.24538,0){$T$};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) Equation~(\ref{local}) evaluated using the $4\times4$ vertex torus. This lower bound on the cost per edge is not the optimal torus cost. (b) Error probability $[1-(1+d)/\sqrt{2}]/2$ in the Hadamard eigenbasis after twirling one corrected input, independent of lattice size. The dashed line is the Steane threshold on this axis. Both plots are for $h=0$.}
+\end{figure}

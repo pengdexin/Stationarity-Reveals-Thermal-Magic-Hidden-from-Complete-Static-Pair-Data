@@ -1,0 +1,33 @@
+\subsection{A continuous region, not just a set of grid points}\label{meshproof}
+The following independent extension uses a different block law at each node. The file \texttt{mesh.txt} specifies 646 nodes: each line starts with integers $i,j,10^{12}p$, where $(g,T)=(i,j)/200$, followed by word--mass pairs as in Table~\ref{words}. Use $s=.9998$, $\alpha=p/s^2$, $a_0=.69$. The verifier \texttt{mesh\_verify.py} checks positivity and normalization, $0<\alpha<1$, and $|m-s b_k^X|<.00007$ for every position at each node. It proves the following on 513 closed squares of side $h=1/200$, indexed by their lower left corners in \texttt{cells.csv}:
+\begin{equation}\label{bandproof}
+ w>.001,\qquad \text{matching row}<.49,\qquad
+ \{.35\le g\le.55,\ 1.035\le T-1.30g\le1.055\}\ \subseteq\ \bigcup \text{squares}.
+\end{equation}
+Only the indices, not rounded diagnostic columns, specify the squares. For each integer $65\le i<120$ the verified rows are consecutive, $l_i\le j<u_i$, and adjacent columns overlap. For $70\le i<110$ the verifier checks $10l_i\le13i+2070$ and $10u_i\ge13(i+1)+2110$. These enclose both sloping boundaries throughout the column.
+
+\textbf{Node errors and column bounds.} At each corner $T\ge1.41$, $.32\le g\le.61$, $(1+g)/T<.96$, $\sqrt{1+g^2}<.75T$, $1+g^2+5g/2<T^2$ and $3(g+2)<5T$. The first four bounds persist by convexity throughout a cell. The same series argument through degree 109, with $10(.96/1.3)^{111}/(1-.96/1.3)<10^{-12}$, gives the same $\epsilon=2\times10^{-12}$ after rounding. The integers in Horner's rule are the odd derivatives of $\tanh$ at zero, obtained by differentiating $y'=1-y^2$. The last two node inequalities give the annular estimate above. For a sharper determinant tail use normalized circle measure. By Parseval and Jensen,
+\[
+ \|F\|_2^2=\E\tanh^2(\sqrt q/T)\le\tanh^2(\sqrt{1+g^2}/T)<\rho^2,\qquad\rho=.64.
+\]
+Indeed the derivative of $\tanh^2\sqrt x$ is the product of two decreasing positive factors $\tanh(\sqrt x)/\sqrt x$ and $\operatorname{sech}^2\sqrt x$. This is a bound on each column's Euclidean norm, not the operator norm. The verifier evaluates distances 1 through 18 with the preceding rounding budgets (rounded column norms are below one), and adds $2\rho^{19}/(1-\rho)+25\cdot4^{-19}/(1-1/4)$ for the rest. Denote this one-sided residual upper bound by $S_v$ at node $v$.
+
+\textbf{Interpolation of the target.} For either coordinate separately the symbol's first and second derivatives have sup norms bounded by $B=.71$ and $H=3.1$. Indeed write $F=G((g-z)/T)$, $G(ru)=f(r)u$, $f=\tanh$, $|u|=1$. The radial and transverse derivatives are at most one. For a unit direction $cu+v$ with $v\perp u$ the second derivative is
+\[
+ f''c^2u+(f/r)'(|v|^2u+2cv).
+\]
+Here $|f''|\le2$, $|(f/r)'|\le1$ by integrating $f'$; thus 4 suffices. The inner argument has derivatives bounded by $B,2B^2$, respectively, and $6B^2<H$. Column differentiation and Hadamard give the determinant second derivative bound $rH\rho^{r-1}+r(r-1)B^2\rho^{r-2}$ (omit the second term for $r=1$). For $XX$ the sum over positive distances is bounded by $H\rho+B^2$: combine the two second-derivative terms into one sum over nonzero signed indices, and use Cauchy--Schwarz and Parseval also for the first-derivative product. Linear interpolation costs at most $h^2/8$ times the second derivative bound; applying it successively in both coordinates gives the following errors with $I_h=h^2/4$:
+\begin{align*}
+ e_m&=I_h H,\\
+ e_C&=I_h\{2[H/(1-\rho)^2+2B^2/(1-\rho)^3]+H\rho+B^2\},\\
+ e_w&=I_h[(1+.61+\rho)H+B^2+2B].
+\end{align*}
+Here $e_C$ bounds the sum of absolute errors over all positive distances and axes. For $w$ one differentiates the two linear field prefactors as well.
+
+\textbf{Interpolation of the completion.} Let $t_v$ be the four bilinear weights, $\bar\alpha=\sum t_v\alpha_v$, $q_v=t_v\alpha_v/\bar\alpha$. Independently in each block sample a node with law $q$ and then a word there. Recenter the resulting law at each position using $m\hat x-s\sum q_v b_{v,k}$, not the node-specific mean. Let $d_m$ be the range of rounded node means plus $2\epsilon$. Reweighting the linear interpolant shifts the mean by at most $d_m(\max\alpha_v-\min\alpha_v)/\min\alpha_v$. Adding $e_m$ gives the checked shift $<.00012$; thus the full correction costs less than $.00019<1-s$. The other mixture branch has $|m|+.69<1$ by the node test and $e_m$.
+
+Mixing nodes within a block adds the covariance $\operatorname{Cov}_q(s b_{v,k}^X,s b_{v,k+r}^X)$. Its absolute value is at most $(d_m+.00014)^2/4$ by the range bound on variance. There is no cross-block term. Summing cut probabilities gives $\sum_{r=1}^{11}(12-r)/12=11/2$. Thus it suffices to check
+\[
+ \frac{2[\max S_v+e_C+(11/8)(d_m+.00014)^2]}{(1-\max\alpha_v)(.69)^2}<.49,\qquad \min_v(\widetilde w_v-5\epsilon)-e_w>.001 .
+\]
+Both comparisons are rational. The proof is insensitive to how the candidate words were discovered. Positivity of a local score alone would not suffice to certify any of these cells.

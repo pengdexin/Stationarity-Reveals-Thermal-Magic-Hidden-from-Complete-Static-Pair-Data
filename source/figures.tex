@@ -1,0 +1,31 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\footnotesize]
+\node[ink,anchor=west] at (0,4.60) {\textbf{(a)} Aligned};
+\node[ink,anchor=west] at (4.1,4.60) {\textbf{(b)} Domain wall};
+\foreach \off/\last/\dx/\dz in {0/+/0.23/.55,4.05/-/.43/0}{
+\begin{scope}[xshift=\off cm]
+\draw[gray,thick](.6,4)--(3.1,4);
+\node[draw=ink,fill=ink!7,circle,inner sep=1.8pt]at(.6,4){$+$};
+\node[draw=ink,fill=ink!7,circle,inner sep=1.8pt]at(3.1,4){$\last$};
+\fill[sea](1.85,4)circle(.075);\draw[sea,very thick,->](1.85,4)--++(\dx,\dz);
+\end{scope}}
+\node at (1.85,3.46){$x:\ 0.312\to 0.248$};\node at (5.90,3.46){$x:\ 0.410\to 0.521$};
+\draw[rust,->,thick](3.28,3.48)--(4.48,3.48);
+\node[ink,anchor=west]at(0,2.96){\textbf{(c)} Change in transverse magnetization};
+\begin{scope}[shift={(.86,.54)},x=6.75cm,y=25cm]
+\foreach \y/\v in {0/0,.04/0.04,.08/0.08}{\draw[gray!35](0,\y)--(1,\y);\node[left]at(0,\y){$\v$};}
+\draw[ink](0,.084)--(0,0)--(1,0);
+\draw[gray,dashed](.5,0)--(.5,.0691088);
+\draw[sea,very thick,domain=0:1,samples=80]plot(\x,{.0691088173*sin(180*\x)^2});
+\draw[rust,thick,densely dashed](0,0)--(1,0);
+\fill[sea](.5,.0691088)circle(1.5pt);
+\node[sea,anchor=west] at (.56,.073){$0.06911$};
+\node[sea,anchor=west] at (.01,.064){free minimum};
+\node[rust,fill=white,inner sep=1pt]at(.5,.010){Gibbs};
+\foreach \x/\v in {0/0,.25/t_q,.5/t_\pi,1/2t_\pi}{\draw(\x,0)--++(0,-.003)node[below]{$\v$};}
+\node[right]at(1,.002){$t$};
+\end{scope}
+\end{tikzpicture}
+\caption{Identical initial pair data, different dynamics. (a),(b) Conditional transverse moments in the Gibbs state and in a free completion (arrows between values). (c) Every free completion lies on or above the solid curve; one attains it at all times. The equilibrium signal is zero. The half-period is $t_\pi=2t_q$; $2t_\pi$ is a revival. Values use exact enumeration of the $4\times4$ vertex torus at $T=1.90$; the bound holds at every size in the stated window.}\label{fig:motion}
+\end{figure}

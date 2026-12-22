@@ -1,0 +1,21 @@
+\section{A tight dynamical test of the input}
+Write $S_e=(Z_i+Z_j)/2$, $A_e=S_e^2$, $P_e=S_e Z_e$, $Q_e=S_eY_e$ and $U_e=(Y_i+Y_j)Y_e/2$. With $\dot O=i[H_h,O]$, $\dot Y_e=2gZ_e-4S_eX_e$, $\dot S_e=-h(Y_i+Y_j)$ and $\dot X_e=4Q_e$. Thus
+\begin{equation}\label{torque}
+ W_e=M_e(h)-\dot Q_e/4=M_e(h)-\ddot X_e/16,\quad M_e(h)=(1+g/2)P_e-A_e-hU_e/2.
+\end{equation}
+Every initially free state satisfies $\partial_t^2\langle X_e\rangle|_0\ge16\langle M_e(h)\rangle_0$. Zero local curvature alone converts the pair quantity into a witness.
+
+At $h=0$, $\dot P_e=-2gQ_e$, $\partial_t(A_eX_e)=4Q_e$, hence $\ddot Q_e=-4R^2Q_e$. Suppressing the edge index and writing $M=M_e(0)$ gives
+\begin{align}
+ Q(t)&=Q\cos(2Rt)+2(M-W)\sin(2Rt)/R,\\
+ X(t)-X&=2Q\sin(2Rt)/R+4(M-W)[1-\cos(2Rt)]/R^2.\label{signal}
+\end{align}
+At $t_q=\pi/(4R)$, $W=M-RQ(t_q)/2$; at $t_\pi=2t_q$, $W=M-R^2[X(t_\pi)-X]/8$. For completions of the zero-field pair data, $\langle Q\rangle=0$ and $\langle M\rangle=p_e d$. Every free completion thus satisfies $\Delta\langle X_e(t)\rangle\ge8p_ed\sin^2(Rt)/R^2$. The zero-slack construction below saturates this entire curve on every bond since $\langle W_e\rangle=0$. At $t_\pi$ no initial $Q$ is needed. Only the bond terms need act during a calibrated zero-field probe: all other terms commute with them and the readout. This tests an arbitrary input (even one prepared at nonzero $h$), but the finite-time formula need not hold with $h$ left on. Evolution need not be Clifford. For additive errors $\epsilon_M,\epsilon_0,\epsilon_\pi$ in initial $M$ and the two $X$ means, subtract $\epsilon_M+R^2(\epsilon_0+\epsilon_\pi)/8$ from the inferred witness. This does not cover calibration errors.
+
+\input{probe.tex}
+\section{An exact pair threshold on forests}
+For any graph with $d>0$ a necessary condition for a free completion is
+\begin{equation}\label{cap1}
+ p_ed\le(1-p_e)(1-u)\quad\Longleftrightarrow\quad v_e:=u+p_ed/(1-p_e)\le1.
+\end{equation}
+Indeed $X_e+P_e-I=W_e-(I-A_e)(I-X_e)$ has thermal expectation $p_ed-(1-p_e)(1-u)$. Even $X_e+Z_iZ_e-I$ has the same mean and is a witness by conditioning on just $Z_i$. No single site detects magic at $h=0$. Keep the vertex law and all $z_e$ unchanged. Put $x'_e=1-b$ on aligned bonds and $v_e$ on walls. These are free vectors under (\ref{cap1}); the mean transverse component is unchanged and mixed $XZ$ moments vanish by inversion. On a forest root signs and all bond signs $s_i s_j$ are independent by the bijection with vertex signs. Thus all decorating $XX$ moments also agree, proving sufficiency. There $p_e=(1+x)/2$, so $T_2$ solves $e^{2K}d=1-u$. Below $T_m$, as $\beta$ increases the left side increases strictly from zero to infinity while the right decreases to zero. Hence $T_2\simeq1.342010$ is unique. Since $p_e\ge(1+x)/2$ by Griffiths' inequality, $T<T_2$ guarantees pair detection on any graph with an edge. This does not locate the optimal square-lattice threshold.
